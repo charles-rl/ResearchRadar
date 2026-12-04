@@ -6,174 +6,174 @@
   "discovery": [
     {
       "cluster": 0,
-      "label": "sim-to-real gap · finite element",
+      "label": "human demonstrations · physical interactions",
       "terms": [
-        "sim-to-real gap",
-        "finite element",
-        "soft",
-        "model",
-        "design"
+        "human demonstrations",
+        "physical interactions",
+        "key insight",
+        "diverse",
+        "video"
       ],
-      "size": 28,
-      "summary": "28 papers centred on sim-to-real gap, finite element, soft, model and design."
+      "size": 23,
+      "summary": "23 papers centred on human demonstrations, physical interactions, key insight, diverse and video."
     },
     {
       "cluster": 1,
-      "label": "domain randomization · quadrupedal locomotion",
+      "label": "zero-shot sim-to-real transfer · deep reinforcement",
       "terms": [
-        "domain randomization",
-        "quadrupedal locomotion",
-        "real hardware",
-        "parameter identification",
-        "actuator dynamics"
+        "zero-shot sim-to-real transfer",
+        "deep reinforcement",
+        "robotic arm",
+        "success rate",
+        "domain randomization"
       ],
-      "size": 26,
-      "summary": "26 papers centred on domain randomization, quadrupedal locomotion, real hardware, parameter identification and actuator dynamics."
+      "size": 21,
+      "summary": "21 papers centred on zero-shot sim-to-real transfer, deep reinforcement, robotic arm, success rate and domain randomization."
     },
     {
       "cluster": 2,
-      "label": "average success rate · unseen objects",
+      "label": "whole-body control · real world",
       "terms": [
-        "average success rate",
-        "unseen objects",
-        "deep reinforcement",
-        "visual",
-        "dexterous"
+        "whole-body control",
+        "real world",
+        "tactile feedback",
+        "loco-manipulation",
+        "in-hand"
       ],
-      "size": 24,
-      "summary": "24 papers centred on average success rate, unseen objects, deep reinforcement, visual and dexterous."
+      "size": 20,
+      "summary": "20 papers centred on whole-body control, real world, tactile feedback, loco-manipulation and in-hand."
     },
     {
       "cluster": 3,
-      "label": "whole-body control · legged",
+      "label": "offline · models",
       "terms": [
-        "whole-body control",
-        "legged",
-        "loco-manipulation",
-        "skills",
-        "long-horizon"
+        "offline",
+        "models",
+        "value",
+        "generalization",
+        "compositional"
       ],
-      "size": 23,
-      "summary": "23 papers centred on whole-body control, legged, loco-manipulation, skills and long-horizon."
+      "size": 19,
+      "summary": "19 papers centred on offline, models, value, generalization and compositional."
     },
     {
       "cluster": 4,
-      "label": "robotic manipulation · tactile sensors",
+      "label": "dexterous manipulation · unseen objects",
       "terms": [
-        "robotic manipulation",
-        "tactile sensors",
-        "point clouds",
-        "real-world scenarios",
-        "simulated"
+        "dexterous manipulation",
+        "unseen objects",
+        "real-world deployment",
+        "hand",
+        "tool"
       ],
-      "size": 19,
-      "summary": "19 papers centred on robotic manipulation, tactile sensors, point clouds, real-world scenarios and simulated."
+      "size": 17,
+      "summary": "17 papers centred on dexterous manipulation, unseen objects, real-world deployment, hand and tool."
     }
   ],
   "reference": [
     {
       "cluster": 0,
-      "label": "sim-to-real gap · actuator model",
+      "label": "reward functions · models",
       "terms": [
-        "sim-to-real gap",
-        "actuator model",
-        "deep reinforcement",
-        "identification",
-        "hydraulic"
+        "reward functions",
+        "models",
+        "representations",
+        "generation",
+        "semantic"
       ],
-      "size": 16,
-      "summary": "16 papers centred on sim-to-real gap, actuator model, deep reinforcement, identification and hydraulic."
+      "size": 14,
+      "summary": "14 papers centred on reward functions, models, representations, generation and semantic."
     },
     {
       "cluster": 1,
-      "label": "legged locomotion · quadruped",
+      "label": "human motion · hand-object",
       "terms": [
-        "legged locomotion",
-        "quadruped",
-        "training",
-        "skills",
-        "robust"
+        "human motion",
+        "hand-object",
+        "retargeting",
+        "objects",
+        "single"
       ],
-      "size": 16,
-      "summary": "16 papers centred on legged locomotion, quadruped, training, skills and robust."
+      "size": 14,
+      "summary": "14 papers centred on human motion, hand-object, retargeting, objects and single."
     },
     {
       "cluster": 2,
-      "label": "tactile sensors · success rate",
+      "label": "dexterous manipulation · hand",
       "terms": [
-        "tactile sensors",
-        "success rate",
-        "real-world scenarios",
-        "randomization",
-        "generation"
+        "dexterous manipulation",
+        "hand",
+        "tool",
+        "humanoid",
+        "contact"
       ],
-      "size": 16,
-      "summary": "16 papers centred on tactile sensors, success rate, real-world scenarios, randomization and generation."
+      "size": 13,
+      "summary": "13 papers centred on dexterous manipulation, hand, tool, humanoid and contact."
     },
     {
       "cluster": 3,
-      "label": "velocity commands · centroidal",
+      "label": "deep reinforcement · zero-shot deployment",
       "terms": [
-        "velocity commands",
-        "centroidal",
-        "humanoid",
-        "controller",
-        "conventional"
+        "deep reinforcement",
+        "zero-shot deployment",
+        "success rate",
+        "real world",
+        "assistive"
       ],
-      "size": 16,
-      "summary": "16 papers centred on velocity commands, centroidal, humanoid, controller and conventional."
+      "size": 13,
+      "summary": "13 papers centred on deep reinforcement, zero-shot deployment, success rate, real world and assistive."
     },
     {
       "cluster": 4,
-      "label": "soft continuum · finite element",
+      "label": "whole-body control · sim-to-real transfer",
       "terms": [
-        "soft continuum",
-        "finite element",
-        "design",
-        "modeling",
-        "contact"
+        "whole-body control",
+        "sim-to-real transfer",
+        "tactile simulation",
+        "loco-manipulation",
+        "gap"
       ],
-      "size": 15,
-      "summary": "15 papers centred on soft continuum, finite element, design, modeling and contact."
+      "size": 13,
+      "summary": "13 papers centred on whole-body control, sim-to-real transfer, tactile simulation, loco-manipulation and gap."
     },
     {
       "cluster": 5,
-      "label": "dexterous · dynamic",
+      "label": "offline · goal-conditioned",
       "terms": [
-        "dexterous",
-        "dynamic",
-        "exploration",
-        "loco-manipulation",
-        "perception"
+        "offline",
+        "goal-conditioned",
+        "planner",
+        "prior",
+        "cloning"
       ],
-      "size": 15,
-      "summary": "15 papers centred on dexterous, dynamic, exploration, loco-manipulation and perception."
+      "size": 12,
+      "summary": "12 papers centred on offline, goal-conditioned, planner, prior and cloning."
     },
     {
       "cluster": 6,
-      "label": "robotic manipulation · real world",
+      "label": "robotic arm · model-based",
       "terms": [
-        "robotic manipulation",
-        "real world",
-        "object",
-        "visual",
-        "image"
+        "robotic arm",
+        "model-based",
+        "feedback",
+        "soft",
+        "online"
       ],
-      "size": 13,
-      "summary": "13 papers centred on robotic manipulation, real world, object, visual and image."
+      "size": 12,
+      "summary": "12 papers centred on robotic arm, model-based, feedback, soft and online."
     },
     {
       "cluster": 7,
-      "label": "human · local",
+      "label": "demonstrations · grasping",
       "terms": [
-        "human",
-        "local",
-        "long-horizon",
         "demonstrations",
-        "configurations"
+        "grasping",
+        "videos",
+        "robust",
+        "training"
       ],
-      "size": 13,
-      "summary": "13 papers centred on human, local, long-horizon, demonstrations and configurations."
+      "size": 9,
+      "summary": "9 papers centred on demonstrations, grasping, videos, robust and training."
     }
   ],
   "assignment": {
@@ -181,5 +181,5 @@
     "why_not_semantic": "colour regions must be contiguous to be readable; the Eq. 21 boundary views stay in TF-IDF space, unchanged",
     "labelling": "c-TF-IDF over each region's titles and abstracts: the cluster's term counts weighted by how much rarer the term is across the corpus, keeping only phrases found in at least 3 documents of the cluster and 1.5x denser here than corpus-wide"
   },
-  "query": "(abs:\"sim-to-real\" OR abs:\"sim2real\" OR abs:\"system identification\") AND (abs:\"robot\" OR abs:\"actuator\" OR abs:\"manipulation\" OR abs:\"legged\")"
+  "query": "(abs:\"zero-shot\" OR abs:\"zero shot\") AND abs:\"reinforcement learning\" AND (abs:\"robotic arm\" OR abs:\"robot arm\" OR abs:\"manipulator\" OR abs:\"manipulation\" OR abs:\"dexterous\")"
 }

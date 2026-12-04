@@ -7,9 +7,9 @@
     "document": "docs/papers/Current_Research_Proposal.md",
     "document_format": ".md",
     "document_sha256": "ae3db032ea7ddcc313ee3542cd51979f8016bdfcc11075be29a6395b06fa37b8",
-    "chart_stress": 0.1467,
-    "chart_distance_correlation": 0.6167,
-    "corpus_documents": 120,
+    "chart_stress": 0.1483,
+    "chart_distance_correlation": 0.5665,
+    "corpus_documents": 100,
     "grid_size": 21,
     "objective_names": [
       "P_boundary",
@@ -21,10 +21,10 @@
     "placement": "isotonic cosine-to-chart distance calibration plus bounded least-squares trilateration",
     "profile": "single_field",
     "distance_quantiles": {
-      "q20": 0.04786210655673034,
-      "q60": 0.0853676171119572,
-      "q85": 0.123680064660537,
-      "q98": 0.29387144304751056
+      "q20": 0.05429702232951148,
+      "q60": 0.09351973276719709,
+      "q85": 0.1359028329843334,
+      "q98": 0.3253355562592111
     }
   },
   "quality": {
@@ -33,63 +33,63 @@
     "char_count": 15435,
     "character_share_of_raw": 0.8486,
     "n_grams_total": 13415,
-    "n_grams_in_vocabulary": 11802,
-    "vocabulary_match_rate": 0.8798,
-    "mean_cosine_distance": 1.2246,
-    "mean_distance_percentile": 6.7,
-    "nearest_document": "2505.14266v1",
-    "nearest_similarity": 0.3561,
-    "nearest_distance": 1.1348,
-    "nearest_distance_percentile": 20.0,
-    "corpus_neighbour_distance_median": 1.1072,
-    "corpus_neighbour_distance_max": 1.2028,
+    "n_grams_in_vocabulary": 11501,
+    "vocabulary_match_rate": 0.8573,
+    "mean_cosine_distance": 1.2317,
+    "mean_distance_percentile": 4.0,
+    "nearest_document": "2601.02778v2",
+    "nearest_similarity": 0.2971,
+    "nearest_distance": 1.1856,
+    "nearest_distance_percentile": 3.0,
+    "corpus_neighbour_distance_median": 1.104,
+    "corpus_neighbour_distance_max": 1.2205,
     "warnings": [
       "Placed on the chart border; the best-fitting point is outside the evaluated domain, so the grid objectives are read at the edge.",
-      "Placement residual is larger than the calibration's own error (0.483 chart units)."
+      "Placement residual is larger than the calibration's own error (0.502 chart units)."
     ]
   },
   "placement": {
-    "x": 1.0,
-    "y": -0.530924,
-    "fit_rmse": 0.4827,
-    "fit_spearman": 0.5047,
+    "x": -1.0,
+    "y": -0.658608,
+    "fit_rmse": 0.5017,
+    "fit_spearman": 0.3819,
     "at_chart_edge": true,
-    "calibration_residual_rmse": 0.3626,
+    "calibration_residual_rmse": 0.3718,
     "leave_one_out": {
-      "median": 0.4012,
-      "p90": 0.6179,
-      "max": 1.7728,
-      "typical_neighbour_spacing": 1.0082,
-      "documents": 120,
-      "calibration_residual_rmse": 0.3626
+      "median": 0.4173,
+      "p90": 0.6088,
+      "max": 0.746,
+      "typical_neighbour_spacing": 0.9927,
+      "documents": 100,
+      "calibration_residual_rmse": 0.3718
     }
   },
   "scores": {
-    "P_boundary": 0.486516,
-    "W": 0.78689,
+    "P_boundary": 0.171812,
+    "W": 0.733182,
     "G": 0.0,
-    "S": 0.484755
+    "S": 0.264187
   },
   "grid_percentiles": {
-    "P_boundary": 58.0,
-    "W": 57.6,
+    "P_boundary": 29.5,
+    "W": 59.2,
     "G": 0.0,
-    "S": 34.9
+    "S": 19.5
   },
   "plain_language": {
-    "headline": "Thinly supported corner of the map near a seam, with textual isolation rather than white space as its novelty evidence.",
+    "headline": "Thinly supported corner of the map inside a single field, with textual isolation rather than white space as its novelty evidence.",
     "objectives": [
       {
         "name": "P_boundary",
-        "value": 0.4865,
-        "percentile": 58.0,
+        "value": 0.1718,
+        "percentile": 29.5,
         "meaning": "border strength: 1 = a hard seam between literatures, 0 = inside one literature",
-        "reading": "you sit on a seam between literatures, and more than one clustering agrees the boundary is real"
+        "reading": "there is a boundary near you but you are not on it, and the clusterings disagree about where it runs"
       },
       {
         "name": "W",
-        "value": 0.7869,
-        "percentile": 57.6,
+        "value": 0.7332,
+        "percentile": 59.2,
         "meaning": "white space: band-pass on the distance to the nearest paper, so 0 can mean incremental or unsupported and 1 means the healthy window between them",
         "reading": "middle distance to the nearest paper: the space is partly occupied"
       },
@@ -102,15 +102,15 @@
       },
       {
         "name": "S",
-        "value": 0.4848,
-        "percentile": 34.9,
+        "value": 0.2642,
+        "percentile": 19.5,
         "meaning": "support: how much corpus evidence sits nearby to build on",
         "reading": "thin support: fewer papers to build on, so claims here rest on less prior art"
       }
     ],
-    "position": "The local mixture is domain randomization \u00b7 quadrupedal locomotion at 56%. The objectives put you near a seam but not on it: the shape of a single-field contribution with cross-field exposure.",
-    "novelty": "Novelty rests on the text distances, not on W. Mean distance to the corpus 1.225 (7% of corpus documents are further), nearest 1.135 (20%). In plain words: the document is more isolated than almost every paper in the corpus, so it is not a paraphrase of anything already on the map. 88% of its wording is corpus vocabulary, so the position is earned inside this map rather than imported from another field.",
-    "front": "As a front candidate this position would not earn a slot: gap #1 (Archetype A) scores higher on P_boundary, W, G, S -- P_boundary 0.786 vs 0.487, W 0.929 vs 0.787, G 0.820 vs 0.000, S 0.890 vs 0.485. That compares positions on four axes; it does not say the work is weak, and most published papers are not front points either.",
+    "position": "The local mixture is whole-body control \u00b7 real world at 55%. The objectives put you inside a single literature, so the contribution has to be read as depth in that field rather than a bridge between two.",
+    "novelty": "Novelty rests on the text distances, not on W. Mean distance to the corpus 1.232 (4% of corpus documents are further), nearest 1.186 (3%). In plain words: the document is more isolated than almost every paper in the corpus, so it is not a paraphrase of anything already on the map. 86% of its wording is corpus vocabulary, so the position is earned inside this map rather than imported from another field.",
+    "front": "As a front candidate this position would not earn a slot: gap #1 (Archetype A) scores higher on P_boundary, W, G, S -- P_boundary 0.701 vs 0.172, W 1.000 vs 0.733, G 0.930 vs 0.000, S 0.833 vs 0.264. That compares positions on four axes; it does not say the work is weak, and most published papers are not front points either.",
     "note": "Every sentence is selected from the artifact's own values by fixed thresholds; nothing is generated. Percentiles are shares of the evaluation grid, not of published papers."
   },
   "grid_context": {
@@ -119,520 +119,442 @@
     "white_space_plateau_epsilon": 0.0001,
     "note": "W saturates between q60 and q85, so this share of the grid scores the same value; a plateau score is a healthy distance, not a unique position."
   },
-  "ideal_distance": 1.254815,
+  "ideal_distance": 1.516083,
   "ideal_distance_reference": {
-    "best_gap": 0.308643,
-    "grid_median": 1.196146,
-    "hypothetical_rank": 242,
+    "best_gap": 0.349526,
+    "grid_median": 1.272537,
+    "hypothetical_rank": 350,
     "candidates": 441,
     "note": "Hypothetical only: the idea is not a candidate and does not enter the Pareto search."
   },
   "diagnostics": {
     "boundary_views": {
       "k5_global": {
-        "boundary": 0.68843,
-        "entropy_H": 0.721336,
-        "dominant_gap": 0.382869,
+        "boundary": 0.612941,
+        "entropy_H": 0.636933,
+        "dominant_gap": 0.394957,
         "cluster_mixture": [
-          0.2125,
-          0.0834,
-          0.5954,
-          0.0609,
-          0.0479
+          0.0016,
+          0.2176,
+          0.1353,
+          0.6126,
+          0.0329
         ]
       },
       "k8_global": {
-        "boundary": 0.345215,
-        "entropy_H": 0.56627,
-        "dominant_gap": 0.051491,
+        "boundary": 0.250352,
+        "entropy_H": 0.662122,
+        "dominant_gap": 0.204342,
         "cluster_mixture": [
           0.0003,
-          0.3859,
-          0.4374,
-          0.0078,
-          0.0134,
-          0.0163,
-          0.0017,
-          0.1372
+          0.0371,
+          0.265,
+          0.0009,
+          0.1014,
+          0.111,
+          0.4693,
+          0.015
         ]
       },
       "k8_adaptive": {
-        "boundary": 0.550367,
-        "entropy_H": 0.274058,
-        "dominant_gap": 0.486015,
+        "boundary": 0.084494,
+        "entropy_H": 0.070658,
+        "dominant_gap": 0.936216,
         "cluster_mixture": [
           0.0,
-          0.743,
-          0.257,
+          0.0,
+          0.0314,
           0.0,
           0.0,
-          0.0,
-          0.0,
+          0.0009,
+          0.9677,
           0.0
         ]
       }
     },
     "mixtures": {},
-    "d_nn": 0.15994958333495432,
-    "n_eff": 59.26516601721343,
-    "d5": 0.30961685776789183,
-    "top3": 0.08381695793572691,
-    "gradient_raw": 0.20590354792816282,
+    "d_nn": 0.18644684095486813,
+    "n_eff": 46.82004861349622,
+    "d5": 0.3783084345613431,
+    "top3": 0.1062961590620782,
+    "gradient_raw": 0.22155745119317957,
     "regime_mixture": [
-      0.247,
-      0.5557,
-      0.032,
-      0.15,
-      0.0154
+      0.0576,
+      0.1778,
+      0.5541,
+      0.0167,
+      0.1938
     ]
   },
   "regime_mixture": {
-    "sim-to-real gap \u00b7 finite element": 0.247,
-    "domain randomization \u00b7 quadrupedal locomotion": 0.5557,
-    "average success rate \u00b7 unseen objects": 0.032,
-    "whole-body control \u00b7 legged": 0.15,
-    "robotic manipulation \u00b7 tactile sensors": 0.0154
+    "human demonstrations \u00b7 physical interactions": 0.0576,
+    "zero-shot sim-to-real transfer \u00b7 deep reinforcement": 0.1778,
+    "whole-body control \u00b7 real world": 0.5541,
+    "offline \u00b7 models": 0.0167,
+    "dexterous manipulation \u00b7 unseen objects": 0.1938
   },
   "gaps": [
     {
-      "rank": 42,
-      "grid_index": 364,
-      "x": 0.7,
-      "y": -0.3,
-      "chart_distance": 0.3786,
+      "rank": 24,
+      "grid_index": 90,
+      "x": -0.6,
+      "y": -0.4,
+      "chart_distance": 0.4763,
       "objectives": {
-        "P_boundary": 0.550113,
-        "W": 0.366029,
-        "G": 0.208783,
-        "S": 0.984723
-      },
-      "ideal_distance": 1.109313,
-      "archetype_id": 9,
-      "archetype_label": "Archetype J",
-      "archetype_size": 3
-    },
-    {
-      "rank": 34,
-      "grid_index": 365,
-      "x": 0.7,
-      "y": -0.2,
-      "chart_distance": 0.4467,
-      "objectives": {
-        "P_boundary": 0.542445,
+        "P_boundary": 0.51081,
         "W": 1.0,
-        "G": 0.260335,
-        "S": 0.977367
+        "G": 0.360263,
+        "S": 0.961149
       },
-      "ideal_distance": 0.870041,
-      "archetype_id": 9,
-      "archetype_label": "Archetype J",
-      "archetype_size": 3
+      "ideal_distance": 0.806275,
+      "archetype_id": 6,
+      "archetype_label": "Archetype G",
+      "archetype_size": 4
     },
     {
-      "rank": 36,
-      "grid_index": 343,
-      "x": 0.6,
+      "rank": 25,
+      "grid_index": 91,
+      "x": -0.6,
       "y": -0.3,
-      "chart_distance": 0.4619,
+      "chart_distance": 0.5372,
       "objectives": {
-        "P_boundary": 0.544025,
-        "W": 0.710351,
-        "G": 0.296322,
-        "S": 0.968625
+        "P_boundary": 0.434028,
+        "W": 1.0,
+        "G": 0.419139,
+        "S": 0.986963
       },
-      "ideal_distance": 0.887669,
-      "archetype_id": 9,
-      "archetype_label": "Archetype J",
-      "archetype_size": 3
+      "ideal_distance": 0.811106,
+      "archetype_id": 6,
+      "archetype_label": "Archetype G",
+      "archetype_size": 4
+    },
+    {
+      "rank": 28,
+      "grid_index": 92,
+      "x": -0.6,
+      "y": -0.2,
+      "chart_distance": 0.6085,
+      "objectives": {
+        "P_boundary": 0.249678,
+        "W": 0.787055,
+        "G": 0.477432,
+        "S": 0.982356
+      },
+      "ideal_distance": 0.938997,
+      "archetype_id": 6,
+      "archetype_label": "Archetype G",
+      "archetype_size": 4
     }
   ],
   "gap_reference": {
     "nearest_chart": {
-      "rank": 42,
-      "chart_distance": 0.3786,
-      "objective_distance": 0.689,
-      "ideal_distance": 1.109313,
+      "rank": 24,
+      "chart_distance": 0.4763,
+      "objective_distance": 0.8954,
+      "ideal_distance": 0.806275,
       "objectives": {
-        "P_boundary": 0.550113,
-        "W": 0.366029,
-        "G": 0.208783,
-        "S": 0.984723
+        "P_boundary": 0.51081,
+        "W": 1.0,
+        "G": 0.360263,
+        "S": 0.961149
       },
-      "archetype": "Archetype J"
+      "archetype": "Archetype G"
     },
     "nearest_objective": {
-      "rank": 33,
-      "chart_distance": 1.4256,
-      "objective_distance": 0.5366,
-      "ideal_distance": 0.807291,
+      "rank": 28,
+      "chart_distance": 0.6085,
+      "objective_distance": 0.8676,
+      "ideal_distance": 0.938997,
       "objectives": {
-        "P_boundary": 0.776646,
-        "W": 1.0,
-        "G": 0.252559,
-        "S": 0.792239
+        "P_boundary": 0.249678,
+        "W": 0.787055,
+        "G": 0.477432,
+        "S": 0.982356
       },
-      "archetype": "Archetype I"
+      "archetype": "Archetype G"
     },
     "insertion": {
-      "rank": 44,
-      "of": 44,
+      "rank": 33,
+      "of": 33,
       "before": {
-        "rank": 43,
-        "ideal_distance": 1.140436
+        "rank": 32,
+        "ideal_distance": 1.413269
       },
       "after": null
     },
     "dominated_by": [
       {
         "rank": 1,
-        "chart_distance": 1.3066,
-        "objective_distance": 0.9732,
-        "ideal_distance": 0.308643,
+        "chart_distance": 0.7865,
+        "objective_distance": 1.2409,
+        "ideal_distance": 0.349526,
         "objectives": {
-          "P_boundary": 0.785956,
-          "W": 0.928617,
-          "G": 0.820461,
-          "S": 0.889927
+          "P_boundary": 0.700904,
+          "W": 1.0,
+          "G": 0.930027,
+          "S": 0.833224
         },
         "archetype": "Archetype A"
       },
       {
         "rank": 2,
-        "chart_distance": 1.3204,
-        "objective_distance": 1.0735,
-        "ideal_distance": 0.351769,
+        "chart_distance": 1.5052,
+        "objective_distance": 1.2771,
+        "ideal_distance": 0.396819,
         "objectives": {
-          "P_boundary": 0.711072,
-          "W": 0.937021,
-          "G": 0.986716,
-          "S": 0.809949
+          "P_boundary": 0.617567,
+          "W": 1.0,
+          "G": 0.980846,
+          "S": 0.895868
         },
-        "archetype": "Archetype A"
+        "archetype": "Archetype B"
       },
       {
         "rank": 3,
-        "chart_distance": 1.4189,
-        "objective_distance": 0.9263,
-        "ideal_distance": 0.409602,
+        "chart_distance": 1.3853,
+        "objective_distance": 1.254,
+        "ideal_distance": 0.43197,
         "objectives": {
-          "P_boundary": 0.672892,
+          "P_boundary": 0.605561,
           "W": 1.0,
-          "G": 0.800375,
-          "S": 0.855351
+          "G": 1.0,
+          "S": 0.823886
         },
-        "archetype": "Archetype A"
+        "archetype": "Archetype C"
       },
       {
         "rank": 4,
-        "chart_distance": 1.4362,
-        "objective_distance": 0.9664,
-        "ideal_distance": 0.416455,
+        "chart_distance": 1.5472,
+        "objective_distance": 1.1774,
+        "ideal_distance": 0.454767,
         "objectives": {
-          "P_boundary": 0.811034,
+          "P_boundary": 0.626901,
           "W": 1.0,
-          "G": 0.86891,
-          "S": 0.652809
+          "G": 0.934685,
+          "S": 0.748317
         },
         "archetype": "Archetype B"
       },
       {
         "rank": 5,
-        "chart_distance": 1.1534,
-        "objective_distance": 1.0661,
-        "ideal_distance": 0.43125,
+        "chart_distance": 1.4732,
+        "objective_distance": 1.1073,
+        "ideal_distance": 0.458148,
         "objectives": {
-          "P_boundary": 0.72873,
-          "W": 1.0,
-          "G": 1.0,
-          "S": 0.664756
+          "P_boundary": 0.731724,
+          "W": 0.894959,
+          "G": 0.845039,
+          "S": 0.679249
         },
-        "archetype": "Archetype B"
+        "archetype": "Archetype D"
       },
       {
         "rank": 6,
-        "chart_distance": 1.4596,
-        "objective_distance": 1.0703,
-        "ideal_distance": 0.432613,
+        "chart_distance": 0.8767,
+        "objective_distance": 1.2159,
+        "ideal_distance": 0.458526,
         "objectives": {
-          "P_boundary": 0.638692,
-          "W": 1.0,
+          "P_boundary": 0.723671,
+          "W": 0.881909,
           "G": 1.0,
-          "S": 0.762071
+          "S": 0.653672
         },
-        "archetype": "Archetype C"
+        "archetype": "Archetype A"
       },
       {
         "rank": 7,
-        "chart_distance": 1.4061,
-        "objective_distance": 0.8631,
-        "ideal_distance": 0.436723,
+        "chart_distance": 1.4591,
+        "objective_distance": 1.2288,
+        "ideal_distance": 0.459082,
         "objectives": {
-          "P_boundary": 0.722209,
+          "P_boundary": 0.552939,
           "W": 1.0,
-          "G": 0.671785,
-          "S": 0.923622
-        },
-        "archetype": "Archetype A"
-      },
-      {
-        "rank": 8,
-        "chart_distance": 1.222,
-        "objective_distance": 1.0644,
-        "ideal_distance": 0.443261,
-        "objectives": {
-          "P_boundary": 0.736101,
-          "W": 1.0,
-          "G": 1.0,
-          "S": 0.643857
-        },
-        "archetype": "Archetype A"
-      },
-      {
-        "rank": 9,
-        "chart_distance": 1.2004,
-        "objective_distance": 0.8712,
-        "ideal_distance": 0.444411,
-        "objectives": {
-          "P_boundary": 0.674267,
-          "W": 1.0,
-          "G": 0.722179,
-          "S": 0.880775
-        },
-        "archetype": "Archetype D"
-      },
-      {
-        "rank": 10,
-        "chart_distance": 1.1004,
-        "objective_distance": 0.9389,
-        "ideal_distance": 0.449764,
-        "objectives": {
-          "P_boundary": 0.610921,
-          "W": 1.0,
-          "G": 0.781911,
-          "S": 0.942188
-        },
-        "archetype": "Archetype D"
-      },
-      {
-        "rank": 11,
-        "chart_distance": 0.8657,
-        "objective_distance": 1.0938,
-        "ideal_distance": 0.490519,
-        "objectives": {
-          "P_boundary": 0.526665,
-          "W": 1.0,
-          "G": 1.0,
-          "S": 0.871302
-        },
-        "archetype": "Archetype E"
-      },
-      {
-        "rank": 12,
-        "chart_distance": 1.4453,
-        "objective_distance": 0.786,
-        "ideal_distance": 0.494738,
-        "objectives": {
-          "P_boundary": 0.845818,
-          "W": 0.99309,
-          "G": 0.627885,
-          "S": 0.712814
-        },
-        "archetype": "Archetype F"
-      },
-      {
-        "rank": 14,
-        "chart_distance": 1.5793,
-        "objective_distance": 0.913,
-        "ideal_distance": 0.516091,
-        "objectives": {
-          "P_boundary": 0.572845,
-          "W": 0.813,
-          "G": 0.825707,
-          "S": 0.86383
+          "G": 0.919056,
+          "S": 0.934113
         },
         "archetype": "Archetype C"
       },
       {
-        "rank": 15,
-        "chart_distance": 1.2249,
-        "objective_distance": 1.0554,
-        "ideal_distance": 0.518761,
+        "rank": 8,
+        "chart_distance": 1.558,
+        "objective_distance": 1.1715,
+        "ideal_distance": 0.506625,
         "objectives": {
-          "P_boundary": 0.739715,
+          "P_boundary": 0.521779,
           "W": 1.0,
-          "G": 1.0,
-          "S": 0.551264
-        },
-        "archetype": "Archetype B"
-      },
-      {
-        "rank": 16,
-        "chart_distance": 1.3662,
-        "objective_distance": 1.0494,
-        "ideal_distance": 0.528634,
-        "objectives": {
-          "P_boundary": 0.78565,
-          "W": 0.885105,
-          "G": 1.0,
-          "S": 0.530631
-        },
-        "archetype": "Archetype B"
-      },
-      {
-        "rank": 17,
-        "chart_distance": 1.3853,
-        "objective_distance": 0.7433,
-        "ideal_distance": 0.531238,
-        "objectives": {
-          "P_boundary": 0.887058,
-          "W": 0.891004,
-          "G": 0.551791,
-          "S": 0.761909
-        },
-        "archetype": "Archetype G"
-      },
-      {
-        "rank": 18,
-        "chart_distance": 0.8012,
-        "objective_distance": 0.941,
-        "ideal_distance": 0.544787,
-        "objectives": {
-          "P_boundary": 0.496074,
-          "W": 0.930822,
-          "G": 0.825138,
-          "S": 0.91346
-        },
-        "archetype": "Archetype H"
-      },
-      {
-        "rank": 19,
-        "chart_distance": 1.1928,
-        "objective_distance": 0.6868,
-        "ideal_distance": 0.593336,
-        "objectives": {
-          "P_boundary": 0.737103,
-          "W": 1.0,
-          "G": 0.497631,
-          "S": 0.825188
-        },
-        "archetype": "Archetype G"
-      },
-      {
-        "rank": 20,
-        "chart_distance": 1.33,
-        "objective_distance": 0.6982,
-        "ideal_distance": 0.604206,
-        "objectives": {
-          "P_boundary": 0.88573,
-          "W": 1.0,
-          "G": 0.474326,
-          "S": 0.724912
-        },
-        "archetype": "Archetype G"
-      },
-      {
-        "rank": 21,
-        "chart_distance": 0.7371,
-        "objective_distance": 0.8399,
-        "ideal_distance": 0.618143,
-        "objectives": {
-          "P_boundary": 0.487391,
-          "W": 0.873792,
-          "G": 0.679813,
-          "S": 0.970251
+          "G": 0.839647,
+          "S": 0.952456
         },
         "archetype": "Archetype E"
       },
       {
-        "rank": 23,
-        "chart_distance": 1.5249,
-        "objective_distance": 0.6794,
-        "ideal_distance": 0.637004,
+        "rank": 9,
+        "chart_distance": 1.4573,
+        "objective_distance": 1.2037,
+        "ideal_distance": 0.511518,
         "objectives": {
-          "P_boundary": 0.893773,
-          "W": 0.94795,
-          "G": 0.50082,
-          "S": 0.622376
+          "P_boundary": 0.691916,
+          "W": 1.0,
+          "G": 1.0,
+          "S": 0.591668
         },
-        "archetype": "Archetype F"
+        "archetype": "Archetype B"
       },
       {
-        "rank": 25,
-        "chart_distance": 1.2119,
-        "objective_distance": 0.6734,
-        "ideal_distance": 0.658829,
+        "rank": 10,
+        "chart_distance": 1.5923,
+        "objective_distance": 1.1223,
+        "ideal_distance": 0.534074,
         "objectives": {
-          "P_boundary": 0.672619,
-          "W": 0.982221,
-          "G": 0.433661,
-          "S": 0.923706
+          "P_boundary": 0.532908,
+          "W": 0.828724,
+          "G": 0.815814,
+          "S": 0.938352
+        },
+        "archetype": "Archetype B"
+      },
+      {
+        "rank": 11,
+        "chart_distance": 1.5685,
+        "objective_distance": 0.9886,
+        "ideal_distance": 0.546679,
+        "objectives": {
+          "P_boundary": 0.712545,
+          "W": 1.0,
+          "G": 0.666518,
+          "S": 0.675937
         },
         "archetype": "Archetype D"
       },
       {
-        "rank": 29,
-        "chart_distance": 0.6429,
-        "objective_distance": 0.7344,
-        "ideal_distance": 0.685618,
+        "rank": 12,
+        "chart_distance": 1.5423,
+        "objective_distance": 0.9741,
+        "ideal_distance": 0.559747,
         "objectives": {
-          "P_boundary": 0.506219,
+          "P_boundary": 0.728999,
           "W": 1.0,
-          "G": 0.527062,
-          "S": 0.949189
+          "G": 0.589065,
+          "S": 0.733527
         },
-        "archetype": "Archetype H"
+        "archetype": "Archetype D"
       },
       {
-        "rank": 31,
-        "chart_distance": 0.588,
-        "objective_distance": 0.7001,
-        "ideal_distance": 0.75918,
+        "rank": 13,
+        "chart_distance": 1.3785,
+        "objective_distance": 1.1997,
+        "ideal_distance": 0.572235,
         "objectives": {
-          "P_boundary": 0.506819,
+          "P_boundary": 0.733566,
           "W": 1.0,
-          "G": 0.422828,
-          "S": 1.0
+          "G": 1.0,
+          "S": 0.493576
         },
-        "archetype": "Archetype H"
+        "archetype": "Archetype D"
       },
       {
-        "rank": 32,
-        "chart_distance": 0.5508,
-        "objective_distance": 0.6669,
-        "ideal_distance": 0.762473,
+        "rank": 14,
+        "chart_distance": 0.9221,
+        "objective_distance": 1.1975,
+        "ideal_distance": 0.60484,
         "objectives": {
-          "P_boundary": 0.536285,
-          "W": 0.913472,
-          "G": 0.400961,
-          "S": 1.0
+          "P_boundary": 0.744203,
+          "W": 1.0,
+          "G": 1.0,
+          "S": 0.451913
         },
-        "archetype": "Archetype H"
+        "archetype": "Archetype A"
       },
       {
-        "rank": 33,
-        "chart_distance": 1.4256,
-        "objective_distance": 0.5366,
-        "ideal_distance": 0.807291,
+        "rank": 18,
+        "chart_distance": 1.6002,
+        "objective_distance": 0.9904,
+        "ideal_distance": 0.7079,
         "objectives": {
-          "P_boundary": 0.776646,
-          "W": 1.0,
-          "G": 0.252559,
-          "S": 0.792239
+          "P_boundary": 0.428085,
+          "W": 0.771595,
+          "G": 0.652943,
+          "S": 0.96233
         },
-        "archetype": "Archetype I"
+        "archetype": "Archetype C"
       },
       {
-        "rank": 34,
-        "chart_distance": 0.4467,
-        "objective_distance": 0.5992,
-        "ideal_distance": 0.870041,
+        "rank": 19,
+        "chart_distance": 1.5976,
+        "objective_distance": 0.9896,
+        "ideal_distance": 0.708139,
         "objectives": {
-          "P_boundary": 0.542445,
+          "P_boundary": 0.43478,
           "W": 1.0,
-          "G": 0.260335,
-          "S": 0.977367
+          "G": 0.573964,
+          "S": 0.978067
         },
-        "archetype": "Archetype J"
+        "archetype": "Archetype C"
+      },
+      {
+        "rank": 20,
+        "chart_distance": 1.0593,
+        "objective_distance": 1.1967,
+        "ideal_distance": 0.73325,
+        "objectives": {
+          "P_boundary": 0.783652,
+          "W": 0.970868,
+          "G": 1.0,
+          "S": 0.3
+        },
+        "archetype": "Archetype F"
+      },
+      {
+        "rank": 22,
+        "chart_distance": 1.1454,
+        "objective_distance": 1.2009,
+        "ideal_distance": 0.754828,
+        "objectives": {
+          "P_boundary": 0.780728,
+          "W": 1.0,
+          "G": 1.0,
+          "S": 0.277723
+        },
+        "archetype": "Archetype F"
+      },
+      {
+        "rank": 24,
+        "chart_distance": 0.4763,
+        "objective_distance": 0.8954,
+        "ideal_distance": 0.806275,
+        "objectives": {
+          "P_boundary": 0.51081,
+          "W": 1.0,
+          "G": 0.360263,
+          "S": 0.961149
+        },
+        "archetype": "Archetype G"
+      },
+      {
+        "rank": 25,
+        "chart_distance": 0.5372,
+        "objective_distance": 0.9154,
+        "ideal_distance": 0.811106,
+        "objectives": {
+          "P_boundary": 0.434028,
+          "W": 1.0,
+          "G": 0.419139,
+          "S": 0.986963
+        },
+        "archetype": "Archetype G"
+      },
+      {
+        "rank": 28,
+        "chart_distance": 0.6085,
+        "objective_distance": 0.8676,
+        "ideal_distance": 0.938997,
+        "objectives": {
+          "P_boundary": 0.249678,
+          "W": 0.787055,
+          "G": 0.477432,
+          "S": 0.982356
+        },
+        "archetype": "Archetype G"
       }
     ],
     "on_front": false,
@@ -640,197 +562,197 @@
   },
   "neighbours": [
     {
-      "id": "2607.02205v2",
-      "title": "Actuator Reality Shaping for Zero-Shot Sim-to-Real Robot Learning",
-      "regime_id": 1,
-      "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
-      "year": 2026,
-      "chart_distance": 0.1599,
+      "id": "2508.10538v2",
+      "title": "MLM: Learning Multi-task Loco-Manipulation Whole-Body Control for Quadruped Robot with Arm",
+      "regime_id": 2,
+      "regime_label": "whole-body control \u00b7 real world",
+      "year": 2025,
+      "chart_distance": 0.1864,
       "chart_rank": 0,
-      "cosine_similarity": 0.2825,
-      "cosine_rank": 12,
-      "is_seed": false,
-      "url": ""
-    },
-    {
-      "id": "2505.12222v3",
-      "title": "Learning Impact-Rich Rotational Maneuvers via Centroidal Velocity Rewards and Sim-to-Real Techniques: A One-Leg Hopper Flip Case Study",
-      "regime_id": 1,
-      "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
-      "year": 2025,
-      "chart_distance": 0.2111,
-      "chart_rank": 1,
-      "cosine_similarity": 0.2491,
-      "cosine_rank": 61,
-      "is_seed": false,
-      "url": ""
-    },
-    {
-      "id": "2602.21583v2",
-      "title": "Learning End-to-End Control for Omnidirectional Aerial Motion on Overactuated Tilt-rotor Quadrotors",
-      "regime_id": 1,
-      "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
-      "year": 2026,
-      "chart_distance": 0.246,
-      "chart_rank": 2,
-      "cosine_similarity": 0.2623,
-      "cosine_rank": 38,
-      "is_seed": false,
-      "url": ""
-    },
-    {
-      "id": "2609.13289v1",
-      "title": "Extending the Speed Limit of Quadrupedal Locomotion via Refined Actuator Modeling and Adaptive Command Scheduling",
-      "regime_id": 1,
-      "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
-      "year": 2026,
-      "chart_distance": 0.2906,
-      "chart_rank": 3,
-      "cosine_similarity": 0.3134,
-      "cosine_rank": 3,
-      "is_seed": false,
-      "url": ""
-    },
-    {
-      "id": "2402.05371v1",
-      "title": "Learning to Control Emulated Muscles in Real Robots: Towards Exploiting Bio-Inspired Actuator Morphology",
-      "regime_id": 1,
-      "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
-      "year": 2024,
-      "chart_distance": 0.3096,
-      "chart_rank": 4,
-      "cosine_similarity": 0.2578,
-      "cosine_rank": 44,
-      "is_seed": false,
-      "url": ""
-    },
-    {
-      "id": "2602.10111v2",
-      "title": "Learning Agile Quadrotor Flight in the Real World",
-      "regime_id": 1,
-      "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
-      "year": 2026,
-      "chart_distance": 0.341,
-      "chart_rank": 5,
-      "cosine_similarity": 0.2921,
-      "cosine_rank": 8,
-      "is_seed": false,
-      "url": ""
-    },
-    {
-      "id": "2205.02824v1",
-      "title": "Rapid Locomotion via Reinforcement Learning",
-      "regime_id": 1,
-      "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
-      "year": 2022,
-      "chart_distance": 0.3694,
-      "chart_rank": 6,
-      "cosine_similarity": 0.2542,
-      "cosine_rank": 49,
-      "is_seed": false,
-      "url": ""
-    },
-    {
-      "id": "2509.17884v1",
-      "title": "The Surprising Effectiveness of Linear Models for Whole-Body Model-Predictive Control",
-      "regime_id": 1,
-      "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
-      "year": 2025,
-      "chart_distance": 0.4352,
-      "chart_rank": 7,
-      "cosine_similarity": 0.2608,
-      "cosine_rank": 43,
-      "is_seed": false,
-      "url": ""
-    },
-    {
-      "id": "2509.06342v2",
-      "title": "Towards bridging the gap: Systematic sim-to-real transfer for diverse legged robots",
-      "regime_id": 1,
-      "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
-      "year": 2025,
-      "chart_distance": 0.5387,
-      "chart_rank": 14,
-      "cosine_similarity": 0.3291,
-      "cosine_rank": 1,
-      "is_seed": false,
-      "url": ""
-    },
-    {
-      "id": "2604.11090v1",
-      "title": "Simulator Adaptation for Sim-to-Real Learning of Legged Locomotion via Proprioceptive Distribution Matching",
-      "regime_id": 1,
-      "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
-      "year": 2026,
-      "chart_distance": 0.8727,
-      "chart_rank": 29,
-      "cosine_similarity": 0.3123,
-      "cosine_rank": 4,
-      "is_seed": false,
-      "url": ""
-    },
-    {
-      "id": "2505.14266v1",
-      "title": "Sampling-Based System Identification with Active Exploration for Legged Robot Sim2Real Learning",
-      "regime_id": 0,
-      "regime_label": "sim-to-real gap \u00b7 finite element",
-      "year": 2025,
-      "chart_distance": 0.957,
-      "chart_rank": 35,
-      "cosine_similarity": 0.3561,
-      "cosine_rank": 0,
-      "is_seed": false,
-      "url": ""
-    },
-    {
-      "id": "2502.10894v1",
-      "title": "Bridging the Sim-to-Real Gap for Athletic Loco-Manipulation",
-      "regime_id": 1,
-      "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
-      "year": 2025,
-      "chart_distance": 0.974,
-      "chart_rank": 38,
-      "cosine_similarity": 0.3069,
-      "cosine_rank": 5,
-      "is_seed": false,
-      "url": ""
-    },
-    {
-      "id": "2609.17832v1",
-      "title": "Adaptive-MHE : A Sampling-Based Adaptive MPC for Legged Loco-Manipulation via Moving Horizon Estimation",
-      "regime_id": 3,
-      "regime_label": "whole-body control \u00b7 legged",
-      "year": 2026,
-      "chart_distance": 0.9778,
-      "chart_rank": 39,
-      "cosine_similarity": 0.2947,
+      "cosine_similarity": 0.2736,
       "cosine_rank": 7,
       "is_seed": false,
       "url": ""
     },
     {
-      "id": "2603.04351v1",
-      "title": "Tendon Force Modeling for Sim2Real Transfer of Reinforcement Learning Policies for Tendon-Driven Robots",
-      "regime_id": 0,
-      "regime_label": "sim-to-real gap \u00b7 finite element",
+      "id": "2611.03059v1",
+      "title": "BeyondContact: A Reinforcement Learning Framework for Airflow-Based Non-Contact Manipulation",
+      "regime_id": 2,
+      "regime_label": "whole-body control \u00b7 real world",
       "year": 2026,
-      "chart_distance": 1.0634,
-      "chart_rank": 44,
-      "cosine_similarity": 0.3135,
+      "chart_distance": 0.2388,
+      "chart_rank": 1,
+      "cosine_similarity": 0.2166,
+      "cosine_rank": 85,
+      "is_seed": false,
+      "url": ""
+    },
+    {
+      "id": "2308.02453v3",
+      "title": "Getting the Ball Rolling: Learning a Dexterous Policy for a Biomimetic Tendon-Driven Hand with Rolling Contact Joints",
+      "regime_id": 2,
+      "regime_label": "whole-body control \u00b7 real world",
+      "year": 2023,
+      "chart_distance": 0.3213,
+      "chart_rank": 2,
+      "cosine_similarity": 0.2408,
+      "cosine_rank": 52,
+      "is_seed": false,
+      "url": ""
+    },
+    {
+      "id": "2504.04259v2",
+      "title": "ORCA: An Open-Source, Reliable, Cost-Effective, Anthropomorphic Robotic Hand for Uninterrupted Dexterous Task Learning",
+      "regime_id": 2,
+      "regime_label": "whole-body control \u00b7 real world",
+      "year": 2025,
+      "chart_distance": 0.3496,
+      "chart_rank": 3,
+      "cosine_similarity": 0.2535,
+      "cosine_rank": 34,
+      "is_seed": false,
+      "url": ""
+    },
+    {
+      "id": "2409.20473v3",
+      "title": "Data-Driven Optimization of Tactile Sensor Configurations for Efficient Dexterous Manipulation",
+      "regime_id": 2,
+      "regime_label": "whole-body control \u00b7 real world",
+      "year": 2024,
+      "chart_distance": 0.3783,
+      "chart_rank": 4,
+      "cosine_similarity": 0.257,
+      "cosine_rank": 25,
+      "is_seed": false,
+      "url": ""
+    },
+    {
+      "id": "2407.07885v2",
+      "title": "Learning In-Hand Translation Using Tactile Skin With Shear and Normal Force Sensing",
+      "regime_id": 2,
+      "regime_label": "whole-body control \u00b7 real world",
+      "year": 2024,
+      "chart_distance": 0.3877,
+      "chart_rank": 5,
+      "cosine_similarity": 0.2194,
+      "cosine_rank": 83,
+      "is_seed": false,
+      "url": ""
+    },
+    {
+      "id": "2610.08852v1",
+      "title": "Autonomous Droplet Navigation via Model-Based Reinforcement Learning: Zero-Shot Transfer and Emergent Dynamics",
+      "regime_id": 2,
+      "regime_label": "whole-body control \u00b7 real world",
+      "year": 2026,
+      "chart_distance": 0.4222,
+      "chart_rank": 6,
+      "cosine_similarity": 0.1805,
+      "cosine_rank": 97,
+      "is_seed": false,
+      "url": ""
+    },
+    {
+      "id": "2502.16908v2",
+      "title": "A low-cost and lightweight 6 DoF bimanual arm for dynamic and contact-rich manipulation",
+      "regime_id": 2,
+      "regime_label": "whole-body control \u00b7 real world",
+      "year": 2025,
+      "chart_distance": 0.4487,
+      "chart_rank": 7,
+      "cosine_similarity": 0.2391,
+      "cosine_rank": 55,
+      "is_seed": false,
+      "url": ""
+    },
+    {
+      "id": "2607.02205v2",
+      "title": "Actuator Reality Shaping for Zero-Shot Sim-to-Real Robot Learning",
+      "regime_id": 2,
+      "regime_label": "whole-body control \u00b7 real world",
+      "year": 2026,
+      "chart_distance": 0.4983,
+      "chart_rank": 8,
+      "cosine_similarity": 0.2942,
+      "cosine_rank": 1,
+      "is_seed": false,
+      "url": ""
+    },
+    {
+      "id": "2603.28475v1",
+      "title": "Tac2Real: Reliable and GPU Visuotactile Simulation for Online Reinforcement Learning and Zero-Shot Real-World Deployment",
+      "regime_id": 2,
+      "regime_label": "whole-body control \u00b7 real world",
+      "year": 2026,
+      "chart_distance": 0.5543,
+      "chart_rank": 10,
+      "cosine_similarity": 0.2757,
+      "cosine_rank": 6,
+      "is_seed": false,
+      "url": ""
+    },
+    {
+      "id": "2601.02778v2",
+      "title": "Closing the Reality Gap: Zero-Shot Sim-to-Real Deployment for Dexterous Force-Based Grasping and Manipulation",
+      "regime_id": 2,
+      "regime_label": "whole-body control \u00b7 real world",
+      "year": 2026,
+      "chart_distance": 0.7477,
+      "chart_rank": 18,
+      "cosine_similarity": 0.2971,
+      "cosine_rank": 0,
+      "is_seed": false,
+      "url": ""
+    },
+    {
+      "id": "2605.03363v1",
+      "title": "Learning Reactive Dexterous Grasping via Hierarchical Task-Space RL Planning and Joint-Space QP Control",
+      "regime_id": 2,
+      "regime_label": "whole-body control \u00b7 real world",
+      "year": 2026,
+      "chart_distance": 0.9226,
+      "chart_rank": 26,
+      "cosine_similarity": 0.2851,
       "cosine_rank": 2,
       "is_seed": false,
       "url": ""
     },
     {
-      "id": "2503.10118v3",
-      "title": "An Real-Sim-Real (RSR) Loop Framework for Generalizable Robotic Policy Transfer",
-      "regime_id": 2,
-      "regime_label": "average success rate \u00b7 unseen objects",
+      "id": "2402.06783v3",
+      "title": "Learn to Teach: Sample-Efficient Privileged Learning for Humanoid Locomotion over Diverse Terrains",
+      "regime_id": 1,
+      "regime_label": "zero-shot sim-to-real transfer \u00b7 deep reinforcement",
+      "year": 2024,
+      "chart_distance": 1.1201,
+      "chart_rank": 37,
+      "cosine_similarity": 0.276,
+      "cosine_rank": 5,
+      "is_seed": false,
+      "url": ""
+    },
+    {
+      "id": "2506.11775v3",
+      "title": "ExoStart: Efficient learning for dexterous manipulation with sensorized exoskeleton demonstrations",
+      "regime_id": 0,
+      "regime_label": "human demonstrations \u00b7 physical interactions",
       "year": 2025,
-      "chart_distance": 1.2682,
-      "chart_rank": 58,
-      "cosine_similarity": 0.299,
-      "cosine_rank": 6,
+      "chart_distance": 1.1206,
+      "chart_rank": 38,
+      "cosine_similarity": 0.2827,
+      "cosine_rank": 3,
+      "is_seed": false,
+      "url": ""
+    },
+    {
+      "id": "2606.11396v1",
+      "title": "PLUME: Probabilistic Latent Unified World Modeling and Parameter Estimation for Multi-Finger Manipulation",
+      "regime_id": 3,
+      "regime_label": "offline \u00b7 models",
+      "year": 2026,
+      "chart_distance": 1.7986,
+      "chart_rank": 80,
+      "cosine_similarity": 0.2824,
+      "cosine_rank": 4,
       "is_seed": false,
       "url": ""
     }
@@ -838,40 +760,40 @@
   "neighbour_views": {
     "by_text": [
       {
-        "id": "2505.14266v1",
-        "title": "Sampling-Based System Identification with Active Exploration for Legged Robot Sim2Real Learning",
-        "regime_id": 0,
-        "regime_label": "sim-to-real gap \u00b7 finite element",
-        "year": 2025,
-        "chart_distance": 0.957,
-        "chart_rank": 35,
-        "cosine_similarity": 0.3561,
+        "id": "2601.02778v2",
+        "title": "Closing the Reality Gap: Zero-Shot Sim-to-Real Deployment for Dexterous Force-Based Grasping and Manipulation",
+        "regime_id": 2,
+        "regime_label": "whole-body control \u00b7 real world",
+        "year": 2026,
+        "chart_distance": 0.7477,
+        "chart_rank": 18,
+        "cosine_similarity": 0.2971,
         "cosine_rank": 0,
         "is_seed": false,
         "url": ""
       },
       {
-        "id": "2509.06342v2",
-        "title": "Towards bridging the gap: Systematic sim-to-real transfer for diverse legged robots",
-        "regime_id": 1,
-        "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
-        "year": 2025,
-        "chart_distance": 0.5387,
-        "chart_rank": 14,
-        "cosine_similarity": 0.3291,
+        "id": "2607.02205v2",
+        "title": "Actuator Reality Shaping for Zero-Shot Sim-to-Real Robot Learning",
+        "regime_id": 2,
+        "regime_label": "whole-body control \u00b7 real world",
+        "year": 2026,
+        "chart_distance": 0.4983,
+        "chart_rank": 8,
+        "cosine_similarity": 0.2942,
         "cosine_rank": 1,
         "is_seed": false,
         "url": ""
       },
       {
-        "id": "2603.04351v1",
-        "title": "Tendon Force Modeling for Sim2Real Transfer of Reinforcement Learning Policies for Tendon-Driven Robots",
-        "regime_id": 0,
-        "regime_label": "sim-to-real gap \u00b7 finite element",
+        "id": "2605.03363v1",
+        "title": "Learning Reactive Dexterous Grasping via Hierarchical Task-Space RL Planning and Joint-Space QP Control",
+        "regime_id": 2,
+        "regime_label": "whole-body control \u00b7 real world",
         "year": 2026,
-        "chart_distance": 1.0634,
-        "chart_rank": 44,
-        "cosine_similarity": 0.3135,
+        "chart_distance": 0.9226,
+        "chart_rank": 26,
+        "cosine_similarity": 0.2851,
         "cosine_rank": 2,
         "is_seed": false,
         "url": ""
@@ -879,41 +801,41 @@
     ],
     "by_chart": [
       {
-        "id": "2607.02205v2",
-        "title": "Actuator Reality Shaping for Zero-Shot Sim-to-Real Robot Learning",
-        "regime_id": 1,
-        "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
-        "year": 2026,
-        "chart_distance": 0.1599,
-        "chart_rank": 0,
-        "cosine_similarity": 0.2825,
-        "cosine_rank": 12,
-        "is_seed": false,
-        "url": ""
-      },
-      {
-        "id": "2505.12222v3",
-        "title": "Learning Impact-Rich Rotational Maneuvers via Centroidal Velocity Rewards and Sim-to-Real Techniques: A One-Leg Hopper Flip Case Study",
-        "regime_id": 1,
-        "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
+        "id": "2508.10538v2",
+        "title": "MLM: Learning Multi-task Loco-Manipulation Whole-Body Control for Quadruped Robot with Arm",
+        "regime_id": 2,
+        "regime_label": "whole-body control \u00b7 real world",
         "year": 2025,
-        "chart_distance": 0.2111,
-        "chart_rank": 1,
-        "cosine_similarity": 0.2491,
-        "cosine_rank": 61,
+        "chart_distance": 0.1864,
+        "chart_rank": 0,
+        "cosine_similarity": 0.2736,
+        "cosine_rank": 7,
         "is_seed": false,
         "url": ""
       },
       {
-        "id": "2602.21583v2",
-        "title": "Learning End-to-End Control for Omnidirectional Aerial Motion on Overactuated Tilt-rotor Quadrotors",
-        "regime_id": 1,
-        "regime_label": "domain randomization \u00b7 quadrupedal locomotion",
+        "id": "2611.03059v1",
+        "title": "BeyondContact: A Reinforcement Learning Framework for Airflow-Based Non-Contact Manipulation",
+        "regime_id": 2,
+        "regime_label": "whole-body control \u00b7 real world",
         "year": 2026,
-        "chart_distance": 0.246,
+        "chart_distance": 0.2388,
+        "chart_rank": 1,
+        "cosine_similarity": 0.2166,
+        "cosine_rank": 85,
+        "is_seed": false,
+        "url": ""
+      },
+      {
+        "id": "2308.02453v3",
+        "title": "Getting the Ball Rolling: Learning a Dexterous Policy for a Biomimetic Tendon-Driven Hand with Rolling Contact Joints",
+        "regime_id": 2,
+        "regime_label": "whole-body control \u00b7 real world",
+        "year": 2023,
+        "chart_distance": 0.3213,
         "chart_rank": 2,
-        "cosine_similarity": 0.2623,
-        "cosine_rank": 38,
+        "cosine_similarity": 0.2408,
+        "cosine_rank": 52,
         "is_seed": false,
         "url": ""
       }
@@ -922,163 +844,163 @@
   "terms": {
     "not_in_corpus": [
       {
-        "term": "parameter-identification",
-        "share": 0.00817,
-        "df": 1
-      },
-      {
-        "term": "identifiability-driven",
-        "share": 0.00766,
-        "df": 1
-      },
-      {
         "term": "anisotropic",
-        "share": 0.00735,
+        "share": 0.00773,
         "df": 2
       },
       {
         "term": "identifiability",
-        "share": 0.00717,
-        "df": 1
-      },
-      {
-        "term": "unidentifiable",
-        "share": 0.0071,
+        "share": 0.00739,
         "df": 1
       },
       {
         "term": "high-confidence",
-        "share": 0.00697,
+        "share": 0.00718,
         "df": 1
       },
       {
-        "term": "dynamics-identification",
-        "share": 0.00694,
+        "term": "domain-randomization",
+        "share": 0.00691,
         "df": 1
       },
       {
-        "term": "trajectory-prediction-based",
-        "share": 0.00668,
+        "term": "model-identification",
+        "share": 0.00637,
         "df": 1
       },
       {
-        "term": "simulationinitialized",
-        "share": 0.00614,
+        "term": "configuration-invariant",
+        "share": 0.00632,
         "df": 1
       },
       {
-        "term": "system-identification",
-        "share": 0.00601,
+        "term": "permutation-invariant",
+        "share": 0.00611,
         "df": 1
       },
       {
-        "term": "confidenceprediction",
-        "share": 0.00582,
+        "term": "misidentification",
+        "share": 0.00604,
         "df": 1
       },
       {
-        "term": "distribution-matching",
-        "share": 0.00576,
+        "term": "reinforcementlearning-based",
+        "share": 0.00602,
         "df": 1
       },
       {
-        "term": "reparameterization",
-        "share": 0.00563,
-        "df": 3
+        "term": "forward-backward",
+        "share": 0.0059,
+        "df": 2
       },
       {
-        "term": "re-identification",
-        "share": 0.00541,
-        "df": 3
+        "term": "locomotion-to-manipulation",
+        "share": 0.00556,
+        "df": 1
+      },
+      {
+        "term": "representation-learning",
+        "share": 0.00549,
+        "df": 1
+      },
+      {
+        "term": "domain-randomize",
+        "share": 0.00549,
+        "df": 1
       },
       {
         "term": "isotropic",
-        "share": 0.00534,
-        "df": 2
+        "share": 0.00548,
+        "df": 1
+      },
+      {
+        "term": "cross-morphology",
+        "share": 0.00544,
+        "df": 1
       }
     ],
     "well_covered_by_corpus": [
       {
         "term": "parameterized",
-        "share": 0.00672,
-        "df": 43
+        "share": 0.00697,
+        "df": 31
       },
       {
         "term": "simulation-to-reality",
-        "share": 0.00621,
-        "df": 10
-      },
-      {
-        "term": "domain-randomization",
-        "share": 0.00618,
-        "df": 4
+        "share": 0.00655,
+        "df": 5
       },
       {
         "term": "identification",
-        "share": 0.00614,
-        "df": 65
-      },
-      {
-        "term": "probabilistic",
-        "share": 0.00607,
-        "df": 10
-      },
-      {
-        "term": "representation",
-        "share": 0.006,
-        "df": 115
+        "share": 0.00637,
+        "df": 23
       },
       {
         "term": "parameterization",
-        "share": 0.0059,
+        "share": 0.00623,
         "df": 13
       },
       {
+        "term": "probabilistic",
+        "share": 0.00617,
+        "df": 8
+      },
+      {
+        "term": "representation",
+        "share": 0.00613,
+        "df": 91
+      },
+      {
         "term": "simulation-to-real",
-        "share": 0.00554,
-        "df": 6
-      },
-      {
-        "term": "excitation",
-        "share": 0.00539,
-        "df": 17
-      },
-      {
-        "term": "calibrated",
-        "share": 0.00519,
-        "df": 24
-      },
-      {
-        "term": "warm-start",
-        "share": 0.00503,
-        "df": 6
-      },
-      {
-        "term": "amortize",
-        "share": 0.00484,
+        "share": 0.0058,
         "df": 4
       },
       {
-        "term": "specific",
-        "share": 0.00481,
-        "df": 105
+        "term": "exciting",
+        "share": 0.00579,
+        "df": 8
       },
       {
-        "term": "out-of-distribution",
-        "share": 0.00481,
+        "term": "calibrated",
+        "share": 0.00546,
         "df": 19
       },
       {
-        "term": "reinforcement-learning",
-        "share": 0.00475,
+        "term": "out-of-distribution",
+        "share": 0.00485,
+        "df": 17
+      },
+      {
+        "term": "specifically",
+        "share": 0.00483,
+        "df": 85
+      },
+      {
+        "term": "amortized",
+        "share": 0.0047,
+        "df": 4
+      },
+      {
+        "term": "simulation-trained",
+        "share": 0.00464,
         "df": 5
+      },
+      {
+        "term": "minimal",
+        "share": 0.00459,
+        "df": 53
+      },
+      {
+        "term": "hierarchical",
+        "share": 0.00459,
+        "df": 26
       }
     ],
     "map_theme_lens": [
       {
         "term": "representation",
-        "weight": 0.47898,
-        "df": 115,
+        "weight": 0.50189,
+        "df": 91,
         "word_forms": [
           "represent",
           "representation",
@@ -1092,154 +1014,122 @@
       },
       {
         "term": "simulation-to-reality",
-        "weight": 0.42655,
-        "df": 10,
+        "weight": 0.41873,
+        "df": 5,
         "word_forms": [
           "simulation-to-reality"
         ],
         "in_both_lenses": false
       },
       {
-        "term": "simulation-generated",
-        "weight": 0.38849,
-        "df": 2,
-        "word_forms": [
-          "simulation-generated"
-        ],
-        "in_both_lenses": false
-      },
-      {
-        "term": "simulation-to-real",
-        "weight": 0.3807,
-        "df": 6,
-        "word_forms": [
-          "simulation-to-real"
-        ],
-        "in_both_lenses": false
-      },
-      {
         "term": "reinforcement-learning",
-        "weight": 0.37967,
-        "df": 5,
+        "weight": 0.40509,
+        "df": 3,
         "word_forms": [
           "reinforcement-learning"
         ],
         "in_both_lenses": false
       },
       {
-        "term": "parameterized",
-        "weight": 0.37714,
-        "df": 43,
+        "term": "manipulation-centric",
+        "weight": 0.39924,
+        "df": 2,
         "word_forms": [
-          "parameterizations",
-          "parameterize",
-          "parameterized",
-          "parameterizes"
+          "manipulation-centric"
         ],
         "in_both_lenses": false
       },
       {
-        "term": "position-controlled",
-        "weight": 0.37415,
-        "df": 5,
+        "term": "demonstration-based",
+        "weight": 0.39194,
+        "df": 2,
         "word_forms": [
-          "position-controlled"
+          "demonstration-based"
+        ],
+        "in_both_lenses": false
+      },
+      {
+        "term": "loco-manipulation",
+        "weight": 0.38844,
+        "df": 10,
+        "word_forms": [
+          "loco-manipulation"
+        ],
+        "in_both_lenses": false
+      },
+      {
+        "term": "observation",
+        "weight": 0.38224,
+        "df": 98,
+        "word_forms": [
+          "observation",
+          "observational",
+          "observations",
+          "observe",
+          "observed",
+          "observer",
+          "observes",
+          "observing"
+        ],
+        "in_both_lenses": false
+      },
+      {
+        "term": "simulation-specific",
+        "weight": 0.37835,
+        "df": 2,
+        "word_forms": [
+          "simulation-specific"
         ],
         "in_both_lenses": false
       },
       {
         "term": "simulation-trained",
-        "weight": 0.36741,
-        "df": 10,
+        "weight": 0.37824,
+        "df": 5,
         "word_forms": [
           "simulation-trained"
         ],
         "in_both_lenses": false
       },
       {
-        "term": "specific",
-        "weight": 0.36715,
-        "df": 105,
-        "word_forms": [
-          "specific",
-          "specifically",
-          "specification",
-          "specifications",
-          "specificity"
-        ],
-        "in_both_lenses": false
-      },
-      {
-        "term": "simulationtrained",
-        "weight": 0.35946,
+        "term": "simulation-to-real",
+        "weight": 0.37793,
         "df": 4,
         "word_forms": [
-          "simulationtrained"
+          "simulation-to-real"
         ],
         "in_both_lenses": false
       },
       {
-        "term": "generalization",
-        "weight": 0.34813,
-        "df": 82,
+        "term": "orientation",
+        "weight": 0.37638,
+        "df": 62,
         "word_forms": [
-          "generalisation",
-          "generalising",
-          "generality",
-          "generalization",
-          "generalizing"
+          "orient",
+          "orientation",
+          "orientational",
+          "orientations",
+          "oriented",
+          "orienting"
         ],
         "in_both_lenses": false
       },
       {
-        "term": "randomized",
-        "weight": 0.34634,
-        "df": 64,
+        "term": "reconfiguration",
+        "weight": 0.37446,
+        "df": 3,
         "word_forms": [
-          "randomizations",
-          "randomize",
-          "randomized",
-          "randomizes"
+          "reconfiguration",
+          "reconfigurations",
+          "reconfigure",
+          "reconfigured",
+          "reconfigures",
+          "reconfiguring"
         ],
         "in_both_lenses": false
       }
     ],
-    "map_concentration_lens": [
-      {
-        "term": "velocity-command",
-        "local_l1": 0.002378,
-        "enrichment": 1.518,
-        "df": 2,
-        "word_forms": [
-          "velocity-command",
-          "velocity-commanded"
-        ],
-        "source_docs": [
-          {
-            "doc": "doc 3",
-            "source": "https://arxiv.org/abs/2607.02205v2",
-            "is_seed": false,
-            "title": "Actuator Reality Shaping for Zero-Shot Sim-to-Real Robot Learning",
-            "weight": 0.0284
-          },
-          {
-            "doc": "doc 59",
-            "source": "https://arxiv.org/abs/2505.12222v3",
-            "is_seed": false,
-            "title": "Learning Impact-Rich Rotational Maneuvers via Centroidal Velocity Rewards and Sim-to-Real Techniques: A One-Leg Hopper Flip Case Study",
-            "weight": 0.0279
-          },
-          {
-            "doc": "doc 38",
-            "source": "https://arxiv.org/abs/2602.21583v2",
-            "is_seed": false,
-            "title": "Learning End-to-End Control for Omnidirectional Aerial Motion on Overactuated Tilt-rotor Quadrotors",
-            "weight": 0.0275
-          }
-        ],
-        "in_both_lenses": false
-      }
-    ],
+    "map_concentration_lens": [],
     "shared_terms": []
   }
 }

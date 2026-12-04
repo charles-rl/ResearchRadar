@@ -1,7 +1,7 @@
 You are participating in a controlled experiment.  A deterministic 
 pipeline has analyzed a corpus of papers and exported a machine-computed 
 **evidence package** for one location on its knowledge map — the attached 
-`evidence_point_-0.30_-0.40.json`, as produced by `code/make_evidence.py`. 
+`evidence_point_-0.30_-0.30.json`, as produced by `code/make_evidence.py`. 
 No real paper occupies that location.  Your task is to write the 
 **virtual document**: a description of the research that *would* occupy 
 it. 
@@ -56,17 +56,17 @@ Deliverables
 Output Task A, then Task B, then the `Evidence used:` list.  Do not 
 include anything else — no reasoning trace, no extra sections. 
 
---- attached: evidence_point_-0.30_-0.40.json ---
+--- attached: evidence_point_-0.30_-0.30.json ---
 {
   "location": {
     "x": -0.3,
-    "y": -0.4
+    "y": -0.3
   },
   "theme_lens_L2": [
     {
       "term": "representation",
-      "weight": 0.49345,
-      "df": 115,
+      "weight": 0.53683,
+      "df": 91,
       "word_forms": [
         "represent",
         "representation",
@@ -79,146 +79,156 @@ include anything else — no reasoning trace, no extra sections.
     },
     {
       "term": "simulation-to-reality",
-      "weight": 0.4616,
-      "df": 10,
+      "weight": 0.42975,
+      "df": 5,
       "word_forms": [
         "simulation-to-reality"
       ]
     },
     {
-      "term": "simulation-generated",
-      "weight": 0.43401,
-      "df": 2,
-      "word_forms": [
-        "simulation-generated"
-      ]
-    },
-    {
-      "term": "simulation-to-real",
-      "weight": 0.4187,
-      "df": 6,
-      "word_forms": [
-        "simulation-to-real"
-      ]
-    },
-    {
-      "term": "simulation-trained",
-      "weight": 0.41337,
-      "df": 10,
-      "word_forms": [
-        "simulation-trained"
-      ]
-    },
-    {
-      "term": "generalization",
-      "weight": 0.4048,
-      "df": 82,
-      "word_forms": [
-        "generalisation",
-        "generalising",
-        "generality",
-        "generalization",
-        "generalizing"
-      ]
-    },
-    {
-      "term": "generalize",
-      "weight": 0.40463,
-      "df": 74,
-      "word_forms": [
-        "generalizations",
-        "generalize",
-        "generalized",
-        "generalizes"
-      ]
-    },
-    {
-      "term": "simulation-privileged",
-      "weight": 0.4031,
-      "df": 2,
-      "word_forms": [
-        "simulation-privileged"
-      ]
-    },
-    {
       "term": "reinforcement-learning",
-      "weight": 0.3997,
-      "df": 5,
+      "weight": 0.42508,
+      "df": 3,
       "word_forms": [
         "reinforcement-learning"
       ]
     },
     {
-      "term": "simulationtrained",
-      "weight": 0.39701,
-      "df": 4,
+      "term": "demonstration-based",
+      "weight": 0.41077,
+      "df": 2,
       "word_forms": [
-        "simulationtrained"
+        "demonstration-based"
       ]
     },
     {
       "term": "manipulation-centric",
-      "weight": 0.39381,
-      "df": 3,
+      "weight": 0.40523,
+      "df": 2,
       "word_forms": [
         "manipulation-centric"
       ]
     },
     {
+      "term": "observation",
+      "weight": 0.39767,
+      "df": 98,
+      "word_forms": [
+        "observation",
+        "observational",
+        "observations",
+        "observe",
+        "observed",
+        "observer",
+        "observes",
+        "observing"
+      ]
+    },
+    {
+      "term": "simulation-specific",
+      "weight": 0.39319,
+      "df": 2,
+      "word_forms": [
+        "simulation-specific"
+      ]
+    },
+    {
+      "term": "orientation",
+      "weight": 0.39262,
+      "df": 62,
+      "word_forms": [
+        "orient",
+        "orientation",
+        "orientational",
+        "orientations",
+        "oriented",
+        "orienting"
+      ]
+    },
+    {
+      "term": "simulation-trained",
+      "weight": 0.3895,
+      "df": 5,
+      "word_forms": [
+        "simulation-trained"
+      ]
+    },
+    {
+      "term": "simulation-to-real",
+      "weight": 0.38934,
+      "df": 4,
+      "word_forms": [
+        "simulation-to-real"
+      ]
+    },
+    {
       "term": "loco-manipulation",
-      "weight": 0.37952,
-      "df": 16,
+      "weight": 0.38323,
+      "df": 10,
       "word_forms": [
         "loco-manipulation"
+      ]
+    },
+    {
+      "term": "reconfiguration",
+      "weight": 0.38277,
+      "df": 3,
+      "word_forms": [
+        "reconfiguration",
+        "reconfigurations",
+        "reconfigure",
+        "reconfigured",
+        "reconfigures",
+        "reconfiguring"
       ]
     }
   ],
   "concentration_lens_L1": [],
   "contributing_documents_top3": [
     {
-      "doc": "doc 30",
-      "source": "https://arxiv.org/abs/2604.08508v3",
+      "doc": "doc 36",
+      "source": "https://arxiv.org/abs/2411.13148v1",
       "is_seed": false,
-      "title": "Sumo: Dynamic and Generalizable Whole-Body Loco-Manipulation",
+      "title": "Learning Time-Optimal and Speed-Adjustable Tactile In-Hand Manipulation",
       "authors": [
-        "John Z. Zhang",
-        "Maks Sorokin",
-        "Jan Brüdigam"
+        "Johannes Pitz",
+        "Lennart Röstel",
+        "Leon Sievers"
       ],
-      "year": 2026,
-      "regime": "whole-body control · legged",
-      "weight": 0.0262
+      "year": 2024,
+      "regime": "whole-body control · real world",
+      "weight": 0.0338
     },
     {
-      "doc": "doc 18",
-      "source": "https://arxiv.org/abs/2609.29017v1",
+      "doc": "doc 32",
+      "source": "https://arxiv.org/abs/2601.02778v2",
       "is_seed": false,
-      "title": "CALM: Current Aligned Link Manipulation for Single Arm Oversized Object Lifting",
+      "title": "Closing the Reality Gap: Zero-Shot Sim-to-Real Deployment for Dexterous Force-Based Grasping and Manipulation",
       "authors": [
-        "Jun Hu",
-        "Sihan Chen",
-        "Kosta Jovanovic"
+        "Zhe Zhao",
+        "Haoyu Dong",
+        "Zhengmao He"
       ],
       "year": 2026,
-      "regime": "whole-body control · legged",
-      "weight": 0.0261
+      "regime": "whole-body control · real world",
+      "weight": 0.0327
     },
     {
-      "doc": "doc 53",
-      "source": "https://arxiv.org/abs/2607.11874v1",
+      "doc": "doc 71",
+      "source": "https://arxiv.org/abs/2602.21625v2",
       "is_seed": false,
-      "title": "A Minimalist Retargeting-Guided Reinforcement Learning Recipe for Dexterous Manipulation",
+      "title": "Tacmap: Bridging the Tactile Sim-to-Real Gap via Geometry-Consistent Penetration Depth Map",
       "authors": [
-        "Yunhai Feng",
-        "Natalie Leung",
-        "Jiaxuan Wang"
+        "Lei Su",
+        "Zhijie Peng",
+        "Renyuan Ren"
       ],
       "year": 2026,
-      "regime": "whole-body control · legged",
-      "weight": 0.0254
+      "regime": "whole-body control · real world",
+      "weight": 0.0326
     }
   ],
-  "mixture_entropy_H": 0.6144,
-  "effective_contributing_documents": 64.01,
-  "relative_uncertainty_u": 0.50007
+  "mixture_entropy_H": 0.7086,
+  "effective_contributing_documents": 51.83,
+  "relative_uncertainty_u": 0.517986
 }
