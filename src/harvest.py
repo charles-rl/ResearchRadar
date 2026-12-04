@@ -390,30 +390,7 @@ def harvest_regime_papers(
             rejected_short += 1
             continue
 
-        published = result.published
-        updated = getattr(result, "updated", None)
-        record: dict[str, Any] = {
-            "id": short_id,
-            "title": re.sub(r"\s+", " ", raw_title),
-            "abstract": cleaned_abstract,
-            "authors": [author.name for author in result.authors],
-            "year": published.year,
-            "regime_id": int(regime_cfg["id"]),
-            "regime_label": regime_cfg["label"],
-            "is_seed": False,
-            # --- provenance (not required by the schema, kept for auditability)
-            "regime_name": regime_cfg["name"],
-            "entry_id": result.entry_id,
-            "published": published.date().isoformat(),
-            "updated": updated.date().isoformat() if updated else None,
-            "primary_category": result.primary_category,
-            "categories": list(result.categories),
-            "doi": result.doi,
-            "journal_ref": result.journal_ref,
-            "query": query,
-        }
-
-        collected.append(record)
+        collected.append(_arxiv_result_record(result, regime_cfg, query))
         seen_ids.add(base_id)
         seen_titles.add(title_key)
 
@@ -422,7 +399,7 @@ def harvest_regime_papers(
             regime_cfg["label"],
             len(collected),
             target_count,
-            record["title"][:78],
+            raw_title[:78],
             short_id,
         )
 
@@ -448,6 +425,124 @@ def harvest_regime_papers(
             regime_cfg["query"],
         )
     return collected
+
+
+def _arxiv_result_record(
+    result: arxiv.Result, regime_cfg: dict[str, Any], query: str
+) -> dict[str, Any]:
+    """Build one harvested-paper record from an arXiv API result.
+
+    Shared by the query scan and the forced-injection path so both produce the
+    same provenance fields; ``query`` says which path selected the paper.
+    """
+    published = result.published
+    updated = getattr(result, "updated", None)
+    return {
+        "id": result.get_short_id(),
+        "title": re.sub(r"\s+", " ", (result.title or "").strip().replace("\n", " ")),
+        "abstract": clean_academic_text(result.summary or ""),
+        "authors": [author.name for author in result.authors],
+        "year": published.year,
+        "regime_id": int(regime_cfg["id"]),
+        "regime_label": regime_cfg["label"],
+        "is_seed": False,
+        # --- provenance (not required by the schema, kept for auditability)
+        "regime_name": regime_cfg["name"],
+        "entry_id": result.entry_id,
+        "published": published.date().isoformat(),
+        "updated": updated.date().isoformat() if updated else None,
+        "primary_category": result.primary_category,
+        "categories": list(result.categories),
+        "doi": result.doi,
+        "journal_ref": result.journal_ref,
+        "query": query,
+    }
+
+
+def fetch_forced_papers(
+    client: arxiv.Client,
+    regime_cfg: dict[str, Any],
+    forced_ids: list[str],
+    exclude_keywords: list[str],
+    abstract_patterns: list[str] | None = None,
+    min_abstract_words: int = 40,
+    blocked_ids: set[str] | None = None,
+    seen_ids: set[str] | None = None,
+    seen_titles: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Fetch ``corpus.force_include_arxiv_ids`` records by ID, bypassing the query.
+
+    The broad query is a relevance ranking, so a paper the analyst knows belongs
+    in the field can still fall outside the top page of results.  A forced ID
+    occupies a reserved slot in the quota (the query harvest is shortened by the
+    same amount), so the corpus total is unchanged; it also skips the recency
+    window, because naming an ID is an explicit statement about membership.
+
+    Every requested ID must resolve.  A forced paper that silently disappears
+    would shorten the corpus and break the quota arithmetic, so a missing ID, a
+    blocked ID, or a review paper in this list aborts the run with a message
+    that names it.  The records are registered in ``seen_ids``/``seen_titles``
+    so the query scan cannot add the same paper twice.
+    """
+    blocked = blocked_ids or set()
+    seen = seen_ids if seen_ids is not None else set()
+    titles = seen_titles if seen_titles is not None else set()
+    requested = [str(item).strip() for item in forced_ids if str(item).strip()]
+    base_ids = [arxiv_base_id(item) for item in requested]
+    LOGGER.info(
+        "Force-including %d paper(s) by arXiv ID (reserved slots, window "
+        "bypassed): %s",
+        len(base_ids),
+        ", ".join(base_ids),
+    )
+
+    search = arxiv.Search(id_list=base_ids, max_results=len(base_ids))
+    results: dict[str, arxiv.Result] = {}
+    for result in paged_results(client, search):
+        results[arxiv_base_id(result.get_short_id())] = result
+
+    records: list[dict[str, Any]] = []
+    for base_id in base_ids:
+        if base_id in blocked:
+            raise SystemExit(
+                f"arXiv {base_id} is in corpus.force_include_arxiv_ids and in "
+                "corpus.exclude_arxiv_ids; remove one of the two"
+            )
+        result = results.get(base_id)
+        if result is None:
+            raise SystemExit(
+                f"Forced paper arXiv:{base_id} did not resolve on the arXiv API; "
+                "check the ID or drop it from corpus.force_include_arxiv_ids"
+            )
+        title = (result.title or "").strip().replace("\n", " ")
+        abstract = clean_academic_text(result.summary or "")
+        if is_review_paper(title, abstract, exclude_keywords, abstract_patterns):
+            raise SystemExit(
+                f"Forced paper arXiv:{base_id} ({title[:70]}) looks like a "
+                "survey/review and the corpus excludes those; drop it from "
+                "corpus.force_include_arxiv_ids"
+            )
+        if len(abstract.split()) < min_abstract_words:
+            LOGGER.warning(
+                "Forced paper arXiv:%s has a short abstract (%d words); "
+                "keeping it because the ID is explicit",
+                base_id,
+                len(abstract.split()),
+            )
+        record = _arxiv_result_record(
+            result, regime_cfg, query=f"forced-id:{base_id}"
+        )
+        record["forced_include"] = True
+        records.append(record)
+        seen.add(base_id)
+        titles.add(normalize_title(title))
+        LOGGER.info(
+            "[%s] forced  %s  (%s)",
+            regime_cfg["label"],
+            record["title"][:78],
+            record["id"],
+        )
+    return records
 
 
 def _config_int(block: dict[str, Any], key: str, default: int) -> int:
@@ -492,6 +587,11 @@ def harvest_all(
     ``corpus.exclude_arxiv_ids`` names records that must never enter the
     corpus — withdrawn or duplicated entries whose PDF no longer resolves. They
     are rejected at selection time so the regime backfills the slot.
+
+    ``corpus.force_include_arxiv_ids`` names records the query must return:
+    they are fetched by ID, placed in the first regime, and their slots are
+    subtracted from that regime's query quota so the total still matches
+    ``target_total_papers``.
     """
     corpus_cfg = config.get("corpus", {})
     regimes: list[dict[str, Any]] = config.get("regimes", [])
@@ -537,19 +637,60 @@ def harvest_all(
         )
     papers: list[dict[str, Any]] = []
 
+    forced_ids = [
+        str(item).strip()
+        for item in (corpus_cfg.get("force_include_arxiv_ids") or [])
+        if str(item).strip()
+    ]
+    forced_papers: list[dict[str, Any]] = []
+    if forced_ids:
+        if len(regimes) > 1:
+            LOGGER.warning(
+                "corpus.force_include_arxiv_ids assigns every forced paper to "
+                "regime %s (%s); name them in a per-regime order if that is "
+                "not the intended placement",
+                regimes[0]["id"],
+                regimes[0]["label"],
+            )
+        forced_papers = fetch_forced_papers(
+            client=client,
+            regime_cfg=regimes[0],
+            forced_ids=forced_ids,
+            exclude_keywords=exclude_keywords,
+            abstract_patterns=abstract_patterns,
+            min_abstract_words=min_abstract_words,
+            blocked_ids=blocked_ids,
+            seen_ids=seen_ids,
+            seen_titles=seen_titles,
+        )
+        papers.extend(forced_papers)
+
+    forced_by_regime: dict[int, int] = {}
+    for paper in forced_papers:
+        key = int(paper["regime_id"])
+        forced_by_regime[key] = forced_by_regime.get(key, 0) + 1
+
     for regime_cfg in regimes:
+        quota = target_per_regime - forced_by_regime.get(int(regime_cfg["id"]), 0)
         LOGGER.info(
             "Harvesting regime %s (%s): %s",
             regime_cfg["id"],
             regime_cfg["label"],
             regime_cfg["query"],
         )
+        if quota < target_per_regime:
+            LOGGER.info(
+                "[%s] %d slot(s) reserved for forced papers, query quota %d",
+                regime_cfg["label"],
+                target_per_regime - quota,
+                quota,
+            )
         papers.extend(
             harvest_regime_papers(
                 client=client,
                 regime_cfg=regime_cfg,
                 exclude_keywords=exclude_keywords,
-                target_count=target_per_regime,
+                target_count=quota,
                 max_query_results=max_query_results,
                 seen_ids=seen_ids,
                 seen_titles=seen_titles,
@@ -577,6 +718,8 @@ def harvest_all(
             "review_exclusion_keywords": exclude_keywords,
             "review_exclusion_abstract_patterns": abstract_patterns,
             "exclude_arxiv_ids": sorted(blocked_ids),
+            "force_include_arxiv_ids": forced_ids,
+            "forced_papers": [str(paper["id"]) for paper in forced_papers],
             "queries": {str(r["label"]): r["query"] for r in regimes},
             "protocol_reference": (
                 "Obayashi et al. (2026) Knowledge Manifold Optimization, Sec. 5.1"
@@ -2543,6 +2686,7 @@ def _harvested_record(
         "doi",
         "journal_ref",
         "query",
+        "forced_include",
     ):
         if key in paper:
             record[key] = paper[key]
@@ -2757,6 +2901,10 @@ def build_fulltext_corpus(
             **sanitation_totals,
         },
         "queries": harvested["metadata"].get("queries"),
+        "force_include_arxiv_ids": harvested["metadata"].get(
+            "force_include_arxiv_ids", []
+        ),
+        "forced_papers": harvested["metadata"].get("forced_papers", []),
         "failed_papers": [],
         "failed_seeds": [],
     }

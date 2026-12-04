@@ -364,6 +364,15 @@ heterogeneous for one query — narrow it rather than raising `discovery_k`.
 - **Seed-first prose is stale.** `README.md` describes the robotics regimes;
   after a `single_field` run, regenerate artifacts (never hand-edit them) and
   treat any prose naming the old regimes as out of date.
+- **Papers the query misses can be pinned by ID.** `corpus.force_include_arxiv_ids`
+  fetches an arXiv ID directly, bypassing the relevance ranking and the recency
+  window, and gives it a reserved slot: the query harvest is shortened by the
+  same count so the corpus stays exactly `target_total_papers`. A forced ID that
+  does not resolve, is a survey/review, or also appears in
+  `corpus.exclude_arxiv_ids` aborts the run instead of quietly shrinking the
+  corpus. Forced records carry `forced_include: true` and
+  `query: forced-id:<id>` for auditability, and land in the first regime (in
+  `single_field` mode, the only one).
 
 ---
 
