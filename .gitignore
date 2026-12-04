@@ -43,3 +43,6 @@ Modelfile.*
 # Sparse TF-IDF matrices are derived state, rebuilt by `python -m src.embed`
 # (14 MB binary; the vocabulary JSON next to it is what a reader needs to see).
 data/sparse_tfidf.npz
+
+# Local pre-retarget snapshot taken before a profile switch
+/.backup_zeroshot/

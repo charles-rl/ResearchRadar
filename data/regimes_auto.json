@@ -6,174 +6,174 @@
   "discovery": [
     {
       "cluster": 0,
-      "label": "zero-shot sim-to-real transfer · success rate",
+      "label": "sim-to-real gap · finite element",
       "terms": [
-        "zero-shot sim-to-real transfer",
-        "success rate",
-        "visual navigation",
-        "deep reinforcement",
-        "generalization unseen"
+        "sim-to-real gap",
+        "finite element",
+        "soft",
+        "model",
+        "design"
       ],
-      "size": 25,
-      "summary": "25 papers centred on zero-shot sim-to-real transfer, success rate, visual navigation, deep reinforcement and generalization unseen."
+      "size": 28,
+      "summary": "28 papers centred on sim-to-real gap, finite element, soft, model and design."
     },
     {
       "cluster": 1,
-      "label": "successor measures · forward-backward representatio…",
+      "label": "domain randomization · quadrupedal locomotion",
       "terms": [
-        "successor measures",
-        "forward-backward representations",
-        "test time",
-        "offline",
-        "linear"
+        "domain randomization",
+        "quadrupedal locomotion",
+        "real hardware",
+        "parameter identification",
+        "actuator dynamics"
       ],
-      "size": 22,
-      "summary": "22 papers centred on successor measures, forward-backward representations, test time, offline and linear."
+      "size": 26,
+      "summary": "26 papers centred on domain randomization, quadrupedal locomotion, real hardware, parameter identification and actuator dynamics."
     },
     {
       "cluster": 2,
-      "label": "language models · reward",
+      "label": "average success rate · unseen objects",
       "terms": [
-        "language models",
-        "reward",
-        "reasoning",
-        "action",
-        "prediction"
+        "average success rate",
+        "unseen objects",
+        "deep reinforcement",
+        "visual",
+        "dexterous"
       ],
-      "size": 19,
-      "summary": "19 papers centred on language models, reward, reasoning, action and prediction."
+      "size": 24,
+      "summary": "24 papers centred on average success rate, unseen objects, deep reinforcement, visual and dexterous."
     },
     {
       "cluster": 3,
-      "label": "llms · capabilities",
+      "label": "whole-body control · legged",
       "terms": [
-        "llms",
-        "capabilities",
-        "test-time",
-        "scenarios",
-        "coordination"
+        "whole-body control",
+        "legged",
+        "loco-manipulation",
+        "skills",
+        "long-horizon"
       ],
-      "size": 19,
-      "summary": "19 papers centred on llms, capabilities, test-time, scenarios and coordination."
+      "size": 23,
+      "summary": "23 papers centred on whole-body control, legged, loco-manipulation, skills and long-horizon."
     },
     {
       "cluster": 4,
-      "label": "control · planning",
+      "label": "robotic manipulation · tactile sensors",
       "terms": [
-        "control",
-        "planning",
-        "autonomous",
-        "safety",
-        "optimal"
+        "robotic manipulation",
+        "tactile sensors",
+        "point clouds",
+        "real-world scenarios",
+        "simulated"
       ],
-      "size": 15,
-      "summary": "15 papers centred on control, planning, autonomous, safety and optimal."
+      "size": 19,
+      "summary": "19 papers centred on robotic manipulation, tactile sensors, point clouds, real-world scenarios and simulated."
     }
   ],
   "reference": [
     {
       "cluster": 0,
-      "label": "reward function · unsupervised",
+      "label": "sim-to-real gap · actuator model",
       "terms": [
-        "reward function",
-        "unsupervised",
-        "successor",
-        "goal",
-        "pre-training"
+        "sim-to-real gap",
+        "actuator model",
+        "deep reinforcement",
+        "identification",
+        "hydraulic"
       ],
-      "size": 15,
-      "summary": "15 papers centred on reward function, unsupervised, successor, goal and pre-training."
+      "size": 16,
+      "summary": "16 papers centred on sim-to-real gap, actuator model, deep reinforcement, identification and hydraulic."
     },
     {
       "cluster": 1,
-      "label": "zero-shot transfer · humanoid",
+      "label": "legged locomotion · quadruped",
       "terms": [
-        "zero-shot transfer",
-        "humanoid",
-        "control",
-        "real-world",
-        "generalization"
+        "legged locomotion",
+        "quadruped",
+        "training",
+        "skills",
+        "robust"
       ],
-      "size": 13,
-      "summary": "13 papers centred on zero-shot transfer, humanoid, control, real-world and generalization."
+      "size": 16,
+      "summary": "16 papers centred on legged locomotion, quadruped, training, skills and robust."
     },
     {
       "cluster": 2,
-      "label": "representations · actions",
+      "label": "tactile sensors · success rate",
       "terms": [
-        "representations",
-        "actions",
-        "offline",
-        "agents",
-        "unseen"
+        "tactile sensors",
+        "success rate",
+        "real-world scenarios",
+        "randomization",
+        "generation"
       ],
-      "size": 13,
-      "summary": "13 papers centred on representations, actions, offline, agents and unseen."
+      "size": 16,
+      "summary": "16 papers centred on tactile sensors, success rate, real-world scenarios, randomization and generation."
     },
     {
       "cluster": 3,
-      "label": "image · prediction",
+      "label": "velocity commands · centroidal",
       "terms": [
-        "image",
-        "prediction",
-        "optimization",
-        "clip",
-        "text"
+        "velocity commands",
+        "centroidal",
+        "humanoid",
+        "controller",
+        "conventional"
       ],
-      "size": 13,
-      "summary": "13 papers centred on image, prediction, optimization, clip and text."
+      "size": 16,
+      "summary": "16 papers centred on velocity commands, centroidal, humanoid, controller and conventional."
     },
     {
       "cluster": 4,
-      "label": "success rate · sim-to-real",
+      "label": "soft continuum · finite element",
       "terms": [
-        "success rate",
-        "sim-to-real",
-        "simulation",
-        "manipulation",
-        "visual"
+        "soft continuum",
+        "finite element",
+        "design",
+        "modeling",
+        "contact"
       ],
-      "size": 12,
-      "summary": "12 papers centred on success rate, sim-to-real, simulation, manipulation and visual."
+      "size": 15,
+      "summary": "15 papers centred on soft continuum, finite element, design, modeling and contact."
     },
     {
       "cluster": 5,
-      "label": "test time · optimal",
+      "label": "dexterous · dynamic",
       "terms": [
-        "test time",
-        "optimal",
-        "downstream",
-        "behavior",
-        "value"
+        "dexterous",
+        "dynamic",
+        "exploration",
+        "loco-manipulation",
+        "perception"
       ],
-      "size": 12,
-      "summary": "12 papers centred on test time, optimal, downstream, behavior and value."
+      "size": 15,
+      "summary": "15 papers centred on dexterous, dynamic, exploration, loco-manipulation and perception."
     },
     {
       "cluster": 6,
-      "label": "navigation · physical",
+      "label": "robotic manipulation · real world",
       "terms": [
-        "navigation",
-        "physical",
-        "exploration",
-        "foundation",
-        "llms"
+        "robotic manipulation",
+        "real world",
+        "object",
+        "visual",
+        "image"
       ],
-      "size": 12,
-      "summary": "12 papers centred on navigation, physical, exploration, foundation and llms."
+      "size": 13,
+      "summary": "13 papers centred on robotic manipulation, real world, object, visual and image."
     },
     {
       "cluster": 7,
-      "label": "language models · reasoning",
+      "label": "human · local",
       "terms": [
-        "language models",
-        "reasoning",
-        "explicit",
-        "test-time",
-        "accuracy"
+        "human",
+        "local",
+        "long-horizon",
+        "demonstrations",
+        "configurations"
       ],
-      "size": 10,
-      "summary": "10 papers centred on language models, reasoning, explicit, test-time and accuracy."
+      "size": 13,
+      "summary": "13 papers centred on human, local, long-horizon, demonstrations and configurations."
     }
   ],
   "assignment": {
@@ -181,5 +181,5 @@
     "why_not_semantic": "colour regions must be contiguous to be readable; the Eq. 21 boundary views stay in TF-IDF space, unchanged",
     "labelling": "c-TF-IDF over each region's titles and abstracts: the cluster's term counts weighted by how much rarer the term is across the corpus, keeping only phrases found in at least 3 documents of the cluster and 1.5x denser here than corpus-wide"
   },
-  "query": "(abs:\"zero-shot\" OR abs:\"zero shot\") AND abs:\"reinforcement learning\""
+  "query": "(abs:\"sim-to-real\" OR abs:\"sim2real\" OR abs:\"system identification\") AND (abs:\"robot\" OR abs:\"actuator\" OR abs:\"manipulation\" OR abs:\"legged\")"
 }

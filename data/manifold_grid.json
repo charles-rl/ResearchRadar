@@ -3,10 +3,10 @@
   "grid_points": 441,
   "documents": 120,
   "spacing": 0.1,
-  "sph_h_global_mean": 0.9453632134920883,
+  "sph_h_global_mean": 0.9583906917384206,
   "sph_h_global_range": [
-    0.5827196541185657,
-    1.301405792832912
+    0.5890001381485013,
+    1.2962724120971003
   ],
   "nearest_k_adaptive": 8,
   "norm_percentiles": [
@@ -14,24 +14,24 @@
     90.0
   ],
   "gradient_delta": 0.001,
-  "gpr_kernel_rbf": "0.147**2 * RBF(length_scale=[0.809, 0.868]) + WhiteKernel(noise_level=0.00571)",
-  "gpr_kernel_matern": "0.153**2 * Matern(length_scale=[1.21, 1.36], nu=1.5) + WhiteKernel(noise_level=0.0052)",
+  "gpr_kernel_rbf": "0.142**2 * RBF(length_scale=[1.15, 1.23]) + WhiteKernel(noise_level=0.00644)",
+  "gpr_kernel_matern": "0.148**2 * Matern(length_scale=[1.68, 1.98], nu=1.5) + WhiteKernel(noise_level=0.0061)",
   "uncertainty": "relative: sigma_post / sigma_prior (Section 5.2), per Eq. 19 kernel",
   "sph_kernel": "cubic spline, Eq. 10; h from Eq. 9 (global) / 8-NN (adaptive)",
-  "stress": 0.14294751191926824,
+  "stress": 0.1466519630788026,
   "stress_definition": "E_stress of Eqs. 4-5 (normalised)",
-  "distance_correlation": 0.6727620344988683,
+  "distance_correlation": 0.6167068913886399,
   "anchors": {
     "indices": [
-      9,
-      33,
-      79,
-      50,
-      117,
-      116,
-      6,
       8,
-      103
+      63,
+      69,
+      44,
+      79,
+      112,
+      18,
+      21,
+      61
     ],
     "targets": [
       [
@@ -91,10 +91,10 @@
   ],
   "persistent_boundary": "harmonic mean of b_k5_global, b_k8_global, b_k8_adaptive",
   "whitespace_quantiles": {
-    "q20": 0.04789273066456751,
-    "q60": 0.08762156762726067,
-    "q85": 0.1280624847486568,
-    "q98": 0.30303396627550044
+    "q20": 0.04786210655673034,
+    "q60": 0.0853676171119572,
+    "q85": 0.123680064660537,
+    "q98": 0.29387144304751056
   },
   "objective_names": [
     "P_boundary",
@@ -102,61 +102,61 @@
     "G",
     "S"
   ],
-  "kernel_agreement": 0.9963652164948138,
+  "kernel_agreement": 0.9942726903540278,
   "baseline": {
     "reference": "Obayashi et al. (2026) Table 4",
     "count": 16,
     "all_grid": {
-      "d_nn": 0.3421,
-      "S": 0.0538,
+      "d_nn": 0.3087,
+      "S": 0.0719,
       "R": 0.0,
-      "P_boundary": 0.0868,
-      "G": 0.0123,
-      "points_on_chart_edge": 12
+      "P_boundary": 0.1582,
+      "G": 0.0,
+      "points_on_chart_edge": 15
     },
     "interior_only": {
-      "d_nn": 0.2201,
-      "S": 0.1157,
-      "R": 0.0371,
-      "P_boundary": 0.207,
-      "G": 0.0438,
+      "d_nn": 0.1893,
+      "S": 0.2915,
+      "R": 0.1863,
+      "P_boundary": 0.3241,
+      "G": 0.0424,
       "points_on_chart_edge": 0
     },
     "all_grid_indices": [
-      420,
-      399,
       0,
+      440,
       1,
-      421,
-      378,
-      400,
       21,
-      2,
-      357,
+      420,
+      419,
+      421,
       422,
       22,
+      439,
+      398,
+      2,
+      377,
       20,
-      438,
-      23,
-      379
+      42,
+      438
     ],
     "interior_only_indices": [
-      400,
       22,
-      23,
-      379,
       401,
-      358,
-      380,
-      44,
-      417,
-      24,
-      43,
-      337,
       418,
-      416,
-      40,
-      402
+      23,
+      43,
+      400,
+      376,
+      397,
+      64,
+      44,
+      402,
+      58,
+      417,
+      380,
+      36,
+      298
     ],
     "interior_candidates": 361,
     "notes": "Columns are mean values over the selected points. R is the averaged dual-kernel reliability diagnostic and is not a Pareto objective."

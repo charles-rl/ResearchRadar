@@ -1,7 +1,7 @@
 You are participating in a controlled experiment.  A deterministic 
 pipeline has analyzed a corpus of papers and exported a machine-computed 
 **evidence package** for one location on its knowledge map — the attached 
-`evidence_point_+0.10_+0.50.json`, as produced by `code/make_evidence.py`. 
+`evidence_point_-0.30_-0.40.json`, as produced by `code/make_evidence.py`. 
 No real paper occupies that location.  Your task is to write the 
 **virtual document**: a description of the research that *would* occupy 
 it. 
@@ -56,16 +56,16 @@ Deliverables
 Output Task A, then Task B, then the `Evidence used:` list.  Do not 
 include anything else — no reasoning trace, no extra sections. 
 
---- attached: evidence_point_+0.10_+0.50.json ---
+--- attached: evidence_point_-0.30_-0.40.json ---
 {
   "location": {
-    "x": 0.1,
-    "y": 0.5
+    "x": -0.3,
+    "y": -0.4
   },
   "theme_lens_L2": [
     {
       "term": "representation",
-      "weight": 0.54446,
+      "weight": 0.49345,
       "df": 115,
       "word_forms": [
         "represent",
@@ -78,35 +78,41 @@ include anything else — no reasoning trace, no extra sections.
       ]
     },
     {
-      "term": "representation-learning",
-      "weight": 0.5167,
-      "df": 4,
+      "term": "simulation-to-reality",
+      "weight": 0.4616,
+      "df": 10,
       "word_forms": [
-        "representation-learning"
+        "simulation-to-reality"
       ]
     },
     {
-      "term": "reinforcement-learning",
-      "weight": 0.46171,
-      "df": 3,
-      "word_forms": [
-        "reinforcement-learned",
-        "reinforcement-learning"
-      ]
-    },
-    {
-      "term": "state-representation",
-      "weight": 0.42289,
+      "term": "simulation-generated",
+      "weight": 0.43401,
       "df": 2,
       "word_forms": [
-        "state-representation",
-        "state-representations"
+        "simulation-generated"
+      ]
+    },
+    {
+      "term": "simulation-to-real",
+      "weight": 0.4187,
+      "df": 6,
+      "word_forms": [
+        "simulation-to-real"
+      ]
+    },
+    {
+      "term": "simulation-trained",
+      "weight": 0.41337,
+      "df": 10,
+      "word_forms": [
+        "simulation-trained"
       ]
     },
     {
       "term": "generalization",
-      "weight": 0.39693,
-      "df": 86,
+      "weight": 0.4048,
+      "df": 82,
       "word_forms": [
         "generalisation",
         "generalising",
@@ -116,20 +122,9 @@ include anything else — no reasoning trace, no extra sections.
       ]
     },
     {
-      "term": "parameterized",
-      "weight": 0.39602,
-      "df": 51,
-      "word_forms": [
-        "parameterizations",
-        "parameterize",
-        "parameterized",
-        "parameterizes"
-      ]
-    },
-    {
       "term": "generalize",
-      "weight": 0.39452,
-      "df": 90,
+      "weight": 0.40463,
+      "df": 74,
       "word_forms": [
         "generalizations",
         "generalize",
@@ -138,106 +133,92 @@ include anything else — no reasoning trace, no extra sections.
       ]
     },
     {
-      "term": "observations",
-      "weight": 0.38977,
-      "df": 117,
-      "word_forms": [
-        "observation",
-        "observational",
-        "observations",
-        "observe",
-        "observed",
-        "observer",
-        "observers",
-        "observes",
-        "observing"
-      ]
-    },
-    {
-      "term": "simulation-to-reality",
-      "weight": 0.38975,
-      "df": 3,
-      "word_forms": [
-        "simulation-to-reality"
-      ]
-    },
-    {
-      "term": "optimization",
-      "weight": 0.3889,
-      "df": 104,
-      "word_forms": [
-        "optim",
-        "optimal",
-        "optimally",
-        "optimisation",
-        "optimising",
-        "optimization",
-        "optimizing"
-      ]
-    },
-    {
-      "term": "parameter-conditioned",
-      "weight": 0.38195,
-      "df": 3,
-      "word_forms": [
-        "parameter-conditioned"
-      ]
-    },
-    {
-      "term": "demonstration-based",
-      "weight": 0.37839,
+      "term": "simulation-privileged",
+      "weight": 0.4031,
       "df": 2,
       "word_forms": [
-        "demonstration-based"
+        "simulation-privileged"
+      ]
+    },
+    {
+      "term": "reinforcement-learning",
+      "weight": 0.3997,
+      "df": 5,
+      "word_forms": [
+        "reinforcement-learning"
+      ]
+    },
+    {
+      "term": "simulationtrained",
+      "weight": 0.39701,
+      "df": 4,
+      "word_forms": [
+        "simulationtrained"
+      ]
+    },
+    {
+      "term": "manipulation-centric",
+      "weight": 0.39381,
+      "df": 3,
+      "word_forms": [
+        "manipulation-centric"
+      ]
+    },
+    {
+      "term": "loco-manipulation",
+      "weight": 0.37952,
+      "df": 16,
+      "word_forms": [
+        "loco-manipulation"
       ]
     }
   ],
   "concentration_lens_L1": [],
   "contributing_documents_top3": [
     {
-      "doc": "doc 2",
-      "source": "https://arxiv.org/abs/2109.11978v3",
-      "is_seed": true,
-      "title": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
-      "authors": [
-        "Nikita Rudin",
-        "David Hoeller",
-        "Philipp Reist"
-      ],
-      "year": 2021,
-      "regime": "Sim2Real-Physics",
-      "weight": 0.0266
-    },
-    {
-      "doc": "doc 81",
-      "source": "https://arxiv.org/abs/2604.09487v4",
+      "doc": "doc 30",
+      "source": "https://arxiv.org/abs/2604.08508v3",
       "is_seed": false,
-      "title": "Sim-to-Real Transfer for Muscle-Actuated Robots via Generalized Actuator Networks",
+      "title": "Sumo: Dynamic and Generalizable Whole-Body Loco-Manipulation",
       "authors": [
-        "Jan Schneider",
-        "Mridul Mahajan",
-        "Le Chen"
+        "John Z. Zhang",
+        "Maks Sorokin",
+        "Jan Brüdigam"
       ],
       "year": 2026,
-      "regime": "Sim2Real-Physics",
+      "regime": "whole-body control · legged",
       "weight": 0.0262
     },
     {
-      "doc": "doc 14",
-      "source": "https://arxiv.org/abs/2505.14266v1",
-      "is_seed": true,
-      "title": "Sampling-Based System Identification with Active Exploration for Legged Robot Sim2Real Learning",
+      "doc": "doc 18",
+      "source": "https://arxiv.org/abs/2609.29017v1",
+      "is_seed": false,
+      "title": "CALM: Current Aligned Link Manipulation for Single Arm Oversized Object Lifting",
       "authors": [
-        "Nikhil Sobanbabu",
-        "Guanqi He",
-        "Tairan He"
+        "Jun Hu",
+        "Sihan Chen",
+        "Kosta Jovanovic"
       ],
-      "year": 2025,
-      "regime": "Sim2Real-Physics",
-      "weight": 0.0256
+      "year": 2026,
+      "regime": "whole-body control · legged",
+      "weight": 0.0261
+    },
+    {
+      "doc": "doc 53",
+      "source": "https://arxiv.org/abs/2607.11874v1",
+      "is_seed": false,
+      "title": "A Minimalist Retargeting-Guided Reinforcement Learning Recipe for Dexterous Manipulation",
+      "authors": [
+        "Yunhai Feng",
+        "Natalie Leung",
+        "Jiaxuan Wang"
+      ],
+      "year": 2026,
+      "regime": "whole-body control · legged",
+      "weight": 0.0254
     }
   ],
-  "mixture_entropy_H": 0.9166,
-  "effective_contributing_documents": 64.31,
-  "relative_uncertainty_u": 0.469952
+  "mixture_entropy_H": 0.6144,
+  "effective_contributing_documents": 64.01,
+  "relative_uncertainty_u": 0.50007
 }

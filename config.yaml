@@ -19,7 +19,7 @@
 # Switching profile is one line.  Both profiles write the same artifact paths,
 # so a run in one mode replaces the other's corpus: commit or copy the outputs
 # you want to keep before switching back.
-profile: seed_first
+profile: single_field
 
 # Settings for `profile: single_field`.  Ignored in seed-first mode, so it can
 # stay filled in as a ready-to-run example.  Only `query`, `years_back, and
@@ -28,25 +28,30 @@ single_field:
   # One broad arXiv query.  This replaces the whole `regimes:` list: in
   # Zero-Seed Mode every paper comes from this query, and the harvest quota
   # becomes the corpus total.
-  query: '(abs:"zero-shot" OR abs:"zero shot") AND abs:"reinforcement learning"'
+  query: >-
+    (abs:"sim-to-real" OR abs:"sim2real" OR abs:"system identification")
+    AND (abs:"robot" OR abs:"actuator" OR abs:"manipulation" OR abs:"legged")
   # Corpus size.  Must be at least 3 x reference_k (24) so that both partitions
   # have enough documents to be meaningful.
-  target_total_papers: 100
+  target_total_papers: 120
   # Fixed recency window, in years back from today.  Seed-first mode derives the
   # window from seed years instead; with no seeds there is nothing to derive it
   # from, so it is stated explicitly here.
-  years_back: 5
+  years_back: 6
   # Display name for the field, used in the report header and the log lines.
-  name: "Zero-Shot Reinforcement Learning"
+  name: "Sim2Real & Robotic System Identification"
   label: "Field"
   description: >-
-    Zero-shot reinforcement learning: forward-backward representations,
-    unsupervised RL, latent dynamics, successor features, and generalist
-    policies that generalise to unseen tasks without further training.
+    Sim-to-real transfer and robotic system identification: physical parameter
+    estimation, actuator friction and backlash modeling, active exploration for
+    SysID, domain randomization, and real-to-sim adaptation for robotic
+    manipulation and locomotion.
   keywords:
-    - "zero-shot reinforcement learning"
-    - "forward-backward representation"
-    - "unsupervised reinforcement learning"
+    - "sim-to-real"
+    - "system identification"
+    - "actuator dynamics"
+    - "domain randomization"
+    - "active exploration"
   # Sec. 3.2 resolutions.  Discovery is the scale the map is labelled at;
   # Reference is the finer partition reported for cross-checking.
   discovery_k: 5
@@ -136,6 +141,18 @@ corpus:
     # Withdrawn: comment reads "Duplication, resubmission of our previous paper
     # arXiv:2504.06585"; v1 PDF still resolves but v2 returns 404.
     - "2603.21853"
+
+  # Hard inclusions by arXiv ID (version suffix ignored).  A relevance-ranked
+  # query can miss a paper the analyst knows belongs in the field, so these are
+  # fetched by ID and given a reserved slot: the query harvest is shortened by
+  # the same count, keeping the corpus total at `target_total_papers`.  Forced
+  # papers bypass the recency window and are assigned to the first regime (in
+  # single_field mode, the only one).  A missing ID, a review paper, or an ID
+  # that also appears in `exclude_arxiv_ids` aborts the run instead of quietly
+  # shrinking the corpus.
+  force_include_arxiv_ids:
+    - "2404.12308"   # ASID: active exploration for manipulation SysID
+    - "2505.14266"   # SPI-Active: sampling-based legged Sim2Real SysID
 
   # Review/survey exclusion keywords (Obayashi et al. 2026, Sec. 5.1).
   # Review articles intentionally aggregate broad areas of prior work and
@@ -324,8 +341,8 @@ explorer:
   # kernels and percentile bounds, and written to its own artifact.  Nothing in
   # data/ changes, so the map, the objectives, and the Pareto front are
   # identical with or without it.
-  document: "docs/papers/Current_Research_Proposal.pdf"
-  label: "Your proposal"
+  document: "docs/papers/Current_Research_Proposal.md"
+  label: "Current Research Proposal"
   output_path: "data/explorer_idea.json"
   report_path: "output/IDEA_PLACEMENT.md"
 
